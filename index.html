@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NesFilm</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body style="background-color: rgb(101, 101, 101)">
+    <nav
+      class="navbar navbar-expand-lg navbar-dark bg-black sticky-top"
+      style="max-height: 90px">
+      <div class="container-fluid px-4 mx-2">
+        <a class="navbar-brand" href="/index.html"
+          ><img style="height: 70px" src="/logo.png" alt="logo"
+        /></a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbar">
+          <ul class="navbar-nav me-auto fw-semibold">
+            <li class="nav-item">
+              <a class="nav-link" href="/index.html">TRANG CHỦ</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/phimle.html">PHIM LẺ</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#">PHIM BỘ</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                data-bs-toggle="dropdown">
+                THỂ LOẠI
+              </a>
+              <div class="dropdown-menu p-3 bg-dark" style="min-width: 500px">
+                <div class="row row-cols-1 row-cols-md-4 g-2">
+                  <div class="col">
+                    <a class="dropdown-item" href="#">Hành Động</a>
+                    <a class="dropdown-item" href="#">Tình Cảm</a>
+                    <a class="dropdown-item" href="#">Hài Hước</a>
+                    <a class="dropdown-item" href="#">Cổ Trang</a>
+                    <a class="dropdown-item" href="#">Tâm Lý</a>
+                    <a class="dropdown-item" href="#">Hình Sự</a>
+                  </div>
+                  <div class="col">
+                    <a class="dropdown-item" href="#">Chiến Tranh</a>
+                    <a class="dropdown-item" href="#">Thể Thao</a>
+                    <a class="dropdown-item" href="#">Võ Thuật</a>
+                    <a class="dropdown-item" href="#">Viễn Tưởng</a>
+                    <a class="dropdown-item" href="#">Phiêu Lưu</a>
+                    <a class="dropdown-item" href="#">Khoa Học</a>
+                  </div>
+                  <div class="col">
+                    <a class="dropdown-item" href="#">Kinh Dị</a>
+                    <a class="dropdown-item" href="#">Âm Nhạc</a>
+                    <a class="dropdown-item" href="#">Thần Thoại</a>
+                    <a class="dropdown-item" href="#">Tài Liệu</a>
+                    <a class="dropdown-item" href="#">Gia Đình</a>
+                    <a class="dropdown-item" href="#">Chính kịch</a>
+                  </div>
+                  <div class="col">
+                    <a class="dropdown-item" href="#">Bí ẩn</a>
+                    <a class="dropdown-item" href="#">Học Đường</a>
+                    <a class="dropdown-item" href="#">Kinh Điển</a>
+                    <a class="dropdown-item" href="#">Anime</a>
+                    <a class="dropdown-item" href="#">Hoạt Hình</a>
+                    <a class="dropdown-item" href="#">TV Shows</a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#">LỊCH CHIẾU</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3">
+            <form class="d-flex">
+              <input
+                class="search form-control me-2 bg-dark bg-opacity-85"
+                style="width: 300px"
+                type="search"
+                placeholder="Search"
+                aria-label="Search" />
+            </form>
+
+            <a href="/login.html">
+              <button
+                class="btn btn-danger fw-semibold"
+                style="height: 40px; width: 150px">
+                Đăng nhập
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div
+      class="container bg-black p-3 m-3 d-flex flex-column justify-content-center"
+      style="max-width: 97.5%">
+      <div
+        id="carouselIndicators"
+        class="carousel slide position-relative carousel-fade"
+        data-bs-ride="carousel">
+        <div class="carousel-indicators custom-indicators">
+          <button
+            type="button"
+            data-bs-target="#carouselIndicators"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="Slide 1"></button>
+
+          <button
+            type="button"
+            data-bs-target="#carouselIndicators"
+            data-bs-slide-to="1"
+            aria-label="Slide 2"></button>
+
+          <button
+            type="button"
+            data-bs-target="#carouselIndicators"
+            data-bs-slide-to="2"
+            aria-label="Slide 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <a href="#">
+              <img
+                src="https://image.tmdb.org/t/p/original/9BtySONZEZgXjj928CAolwN2tcD.jpg?size=1920-0"
+                class="d-block w-100"
+                alt="Slide 1" />
+            </a>
+            <div class="info-content">
+              <h1>Chú Thuật Hồi Chiến</h1>
+              <h3 class="text-warning">JUJUTSU KAISEN</h3>
+              <div class="d-flex flex-wrap gap-2 my-4">
+                <span class="badge border border-warning imdb">IMDb 8.5</span>
+                <span class="badge bg-light text-dark">T16</span>
+                <span class="badge border">2026</span>
+                <span class="badge border">Phần 3</span>
+                <span class="badge border">Tập 12</span>
+              </div>
+              <div class="d-flex gap-2 mb-4">
+                <span class="badge bg-dark">Hành Động</span>
+                <span class="badge bg-dark">Phiêu Lưu</span>
+                <span class="badge bg-dark">Hoạt hình</span>
+              </div>
+              <p>
+                Vì một lý do kỳ lạ nào đó, Yuji Itadori, mặc dù với thể chất
+                hoàn hảo nhưng anh lại đâm đầu vào tham gia CLB Huyền Bí. Tuy
+                nhiên, họ đã sớm phát hiện ra là những câu chuyện huyền bí hoàn
+                toàn có thật khi các thành viên trong CLB lần lượt bị tấn công!
+                Trong khi đó, Megumi Fushiguro “bí ẩn” lại đang truy tìm một đối
+                tượng bị nguyền rủa cấp đặc biệt và cuộc tìm kiếm này đã đưa
+                nhóm bạn đến Itadori
+              </p>
+              <div class="mt-3 d-flex gap-3">
+                <button class="btn play-btn">
+                  <a href="#" class="stretched-link">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="48px"
+                      viewBox="0 -960 960 960"
+                      width="48px"
+                      fill="#F19E39">
+                      <path
+                        d="m405-320 220-161-220-159v320Zm-81 208.5Q251-143 197-197t-85.5-127Q80-397 80-480q0-42 8-81.5t25-77.5l45 45q-8 28-13 56.48-5 28.48-5 57.52 0 142.37 98.81 241.19Q337.63-140 480-140q142.38 0 241.19-98.81Q820-337.63 820-480q0-142.38-98.9-241.19Q622.21-820 479.71-820q-28.71 0-57.23 4.76Q393.96-810.47 366-802l-46-46q38-14 76.5-23t79.5-9q83.36 0 156.68 31.5Q706-817 760.95-763q54.94 54 87 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM177.5-713.62q-14.5-14.62-14.5-35.5 0-20.88 14.62-35.38 14.62-14.5 35.5-14.5 20.88 0 35.38 14.62 14.5 14.62 14.5 35.5 0 20.88-14.62 35.38-14.62 14.5-35.5 14.5-20.88 0-35.38-14.62ZM480-480Z" />
+                    </svg>
+                  </a>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <a href="#">
+              <img
+                src="https://image.tmdb.org/t/p/original/kg0OAkvVaur9u6ZATS4dtkRz5X.jpg?size=1920-0"
+                class="d-block w-100"
+                alt="Slide 2" />
+            </a>
+            <div class="info-content">
+              <h1>Iron Chef: Brazil</h1>
+              <h3 class="text-warning">Iron Chef Brazil</h3>
+              <div class="d-flex flex-wrap gap-2 my-4">
+                <span class="badge border border-warning imdb">IMDb 7.0</span>
+                <span class="badge bg-light text-dark">T12</span>
+                <span class="badge border">2022</span>
+                <span class="badge border">Phần 1</span>
+                <span class="badge border">Tập 8</span>
+              </div>
+              <div class="d-flex gap-2 mb-4">
+                <span class="badge bg-dark">Tài Liệu</span>
+              </div>
+              <p>
+                Trong cuộc thi sôi động này, nhân tài ẩm thực đang lên đấu với
+                đầu bếp giỏi nhất Brazil để được vinh danh là Đầu bếp Huyền
+                thoại. Fernanda Souza và Andressa Cabral là MC.
+              </p>
+              <div class="mt-3 d-flex gap-3">
+                <button class="btn play-btn">
+                  <a href="#" class="stretched-link">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="48px"
+                      viewBox="0 -960 960 960"
+                      width="48px"
+                      fill="#F19E39">
+                      <path
+                        d="m405-320 220-161-220-159v320Zm-81 208.5Q251-143 197-197t-85.5-127Q80-397 80-480q0-42 8-81.5t25-77.5l45 45q-8 28-13 56.48-5 28.48-5 57.52 0 142.37 98.81 241.19Q337.63-140 480-140q142.38 0 241.19-98.81Q820-337.63 820-480q0-142.38-98.9-241.19Q622.21-820 479.71-820q-28.71 0-57.23 4.76Q393.96-810.47 366-802l-46-46q38-14 76.5-23t79.5-9q83.36 0 156.68 31.5Q706-817 760.95-763q54.94 54 87 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM177.5-713.62q-14.5-14.62-14.5-35.5 0-20.88 14.62-35.38 14.62-14.5 35.5-14.5 20.88 0 35.38 14.62 14.5 14.62 14.5 35.5 0 20.88-14.62 35.38-14.62 14.5-35.5 14.5-20.88 0-35.38-14.62ZM480-480Z" />
+                    </svg>
+                  </a>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <a href="#">
+              <img
+                src="https://image.tmdb.org/t/p/original/lrH8sL4Q6oZI9bDNgJgGZrOwAFG.jpg?size=1920-0"
+                class="d-block w-100"
+                alt="Slide 2" />
+            </a>
+            <div class="info-content">
+              <h1>Phi Vụ Động Trời 2</h1>
+              <h3 class="text-warning">Zootopia 2</h3>
+              <div class="d-flex flex-wrap gap-2 my-4">
+                <span class="badge border border-warning imdb">IMDb 7.6</span>
+                <span class="badge bg-light text-dark">PG</span>
+                <span class="badge border">2025</span>
+                <span class="badge border">1h 48m</span>
+              </div>
+              <div class="d-flex gap-2 mb-4">
+                <span class="badge bg-dark">Hài Hước</span>
+                <span class="badge bg-dark">Bí ẩn</span>
+                <span class="badge bg-dark">Gia Đình</span>
+                <span class="badge bg-dark">Hình Sự</span>
+                <span class="badge bg-dark">Phiêu Lưu</span>
+                <span class="badge bg-dark">Hoạt hình</span>
+              </div>
+              <p>
+                After cracking the biggest case in Zootopia's history, rookie
+                cops Judy Hopps and Nick Wilde find their partnership isn't as
+                solid as they thought when Chief Bogo orders them to join the
+                Partners in Crisis counseling program. But it doesn't take long
+                for their partnership to be put to the ultimate test when they
+                find themselves on the twisting trail of a mystery tied to the
+                arrival of a venomous snake in the animal metropolis.
+              </p>
+              <div class="mt-3 d-flex gap-3">
+                <button class="btn play-btn">
+                  <a href="#" class="stretched-link">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      height="48px"
+                      viewBox="0 -960 960 960"
+                      width="48px"
+                      fill="#F19E39">
+                      <path
+                        d="m405-320 220-161-220-159v320Zm-81 208.5Q251-143 197-197t-85.5-127Q80-397 80-480q0-42 8-81.5t25-77.5l45 45q-8 28-13 56.48-5 28.48-5 57.52 0 142.37 98.81 241.19Q337.63-140 480-140q142.38 0 241.19-98.81Q820-337.63 820-480q0-142.38-98.9-241.19Q622.21-820 479.71-820q-28.71 0-57.23 4.76Q393.96-810.47 366-802l-46-46q38-14 76.5-23t79.5-9q83.36 0 156.68 31.5Q706-817 760.95-763q54.94 54 87 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM177.5-713.62q-14.5-14.62-14.5-35.5 0-20.88 14.62-35.38 14.62-14.5 35.5-14.5 20.88 0 35.38 14.62 14.5 14.62 14.5 35.5 0 20.88-14.62 35.38-14.62 14.5-35.5 14.5-20.88 0-35.38-14.62ZM480-480Z" />
+                    </svg>
+                  </a>
+                </button>
+              </div>
+            </div>
+          </div>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#carouselIndicators"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="container-fluid mt-3">
+        <h3
+          class="fw-bold border-bottom border-warning border-4 pb-1 mb-3"
+          style="width: fit-content; color: white">
+          ĐỀ CỬ
+        </h3>
+
+        <div
+          class="d-flex flex-row gap-3 overflow-hidden"
+          style="height: 350px">
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlV_HI_4pwcENKs1GHdN9i4oQMNIMwzaYMSVerFn-e6A&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Cửu Môn" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Thuyết Minh</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Cửu Môn
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Mystic Nine
+              </p>
+            </div>
+            <a href="/CuuMon.html" class="stretched-link"></a>
+          </div>
+
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_fPam6T7RxWm5zjm3SGUEMxS4EgLgBLoUmcdWd3NVfg&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Bạn Gái Thiên Tài" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Thuyết Minh</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Bạn Gái Thiên Tài
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Genius Girlfriend
+              </p>
+            </div>
+            <a href="#" class="stretched-link"></a>
+          </div>
+
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD6cA0zcEW2EO5KE39M3lVqL3zu8vahrTzmcCJE0w9UQ&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Ngự Đình Dao" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Thuyết Minh</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Ngự Đình Dao
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Royal Betrothal
+              </p>
+            </div>
+            <a href="#" class="stretched-link"></a>
+          </div>
+
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI6KUZWT8fAMk_TaHhBF1eOdD0uPpawZ-JkyTWBddArg&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Cửa Hàng Sát Thủ (Phần 2)" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Thuyết Minh</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Cửa Hàng Sát Thủ (Phần 2)
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                A Shop for Killers (Season 2)
+              </p>
+            </div>
+            <a href="#" class="stretched-link"></a>
+          </div>
+
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoXJl3MEURkA7OsOozGDF5x6W3n8oDtwA1wlgpjDssLQ&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Giấc Mơ Trao Em" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Thuyết Minh</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Giấc Mơ Trao Em
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Dream to You
+              </p>
+            </div>
+            <a href="#" class="stretched-link"></a>
+          </div>
+
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWwM8vm1Fn4zIEpIFJ421gRkdHgb9KzHtQyQVdYCwB1w&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Giây Phút Ấy Vượt Giới Hạn" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Thuyết Minh</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Giây Phút Ấy Vượt Giới Hạn
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Overdo
+              </p>
+            </div>
+            <a href="#" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-fluid mt-3">
+        <h3
+          class="fw-bold border-bottom border-warning border-4 pb-1 mb-3"
+          style="width: fit-content; color: white">
+          PHIM MỚI
+        </h3>
+
+        <div
+          class="d-flex flex-row gap-3 overflow-hidden"
+          style="height: 350px">
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_fPam6T7RxWm5zjm3SGUEMxS4EgLgBLoUmcdWd3NVfg&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Bạn Gái Thiên Tài" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Thuyết Minh</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Bạn Gái Thiên Tài
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Genius Girlfriend
+              </p>
+            </div>
+            <a href="#" class="stretched-link"></a>
+          </div>
+
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPOqu060QY76FnHNo9ENETL84IOOAmqvLM_gj8jpTVcw&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Đơn Độc Trong đêm" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Vietsub</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Đơn Độc Trong đêm
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Raat Akeli Hai
+              </p>
+            </div>
+            <a href="#" class="stretched-link"></a>
+          </div>
+
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvwzSf-LfSYfI12FILNxbqU9X5txw60Prvwb0XTdlOyQ&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Nhân Ngư" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Vietsub</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Nhân Ngư
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Ren Yu
+              </p>
+            </div>
+            <a href="#" class="stretched-link"></a>
+          </div>
+
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-_lbNqz04kBR_vs6qL0NuYW1j-4Lr7xih8vgNL1ixRQ&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Cuộc Chiến Hủy Diệt" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Thuyết Minh</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Cuộc Chiến Hủy Diệt
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Skylines
+              </p>
+            </div>
+            <a href="#" class="stretched-link"></a>
+          </div>
+
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRH4wEtwNun3IkDOka8bAyApd-c5UNczfBNUvu52iFnw&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Avatar: Dòng Chảy Của Nước" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Thuyết Minh</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Avatar: Dòng Chảy Của Nước
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Avatar: The Way Of Water
+              </p>
+            </div>
+            <a href="#" class="stretched-link"></a>
+          </div>
+
+          <div class="movie-card position-relative" style="width: 190px">
+            <div class="position-relative rounded-3 overflow-hidden">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT92uredsuxlVyjZSySDdfEFjYjKku42u2cM274stm6lw&s=10"
+                class="movie-poster w-100 d-block"
+                style="height: 250px; object-fit: cover"
+                alt="Trọng Khí" />
+              <span
+                class="badge rounded bg-black text-white position-absolute top-0 start-0 fw-bold m-2"
+                >Vietsub</span
+              >
+              <span
+                class="badge rounded bg-warning text-black position-absolute top-0 end-0 fw-bold m-2"
+                >FHD</span
+              >
+            </div>
+
+            <div class="pt-2">
+              <h5
+                class="movie-title fw-bold mb-1 text-white"
+                style="
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Trọng Khí
+              </h5>
+              <p
+                class="movie-subtitle"
+                style="
+                  color: #9ca3af;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                ">
+                Forging Justice
+              </p>
+            </div>
+            <a href="#" class="stretched-link"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"></script>
+  </body>
+</html>
