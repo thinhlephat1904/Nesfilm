@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NesFilm</title>
+    <link rel="stylesheet" href="./styles/style.css" />
+  </head>
+  <body>
+    <div class="overlay"></div>
+
+    <div class="main-container">
+      <!-- Form Đăng Ký -->
+      <form class="form-box" id="register-form">
+        <h2>Sign Up</h2>
+        <div class="input-group">
+          <input
+            type="text"
+            id="reg-username"
+            placeholder="Username (6-18 ký tự)" />
+          <small class="error-msg" id="reg-username-error"></small>
+        </div>
+        <div class="input-group">
+          <input
+            type="email"
+            id="reg-email"
+            placeholder="Email đúng định dạng" />
+          <small class="error-msg" id="reg-email-error"></small>
+        </div>
+        <div class="input-group">
+          <input
+            type="password"
+            id="reg-password"
+            placeholder="Password (8-20 ký tự)" />
+          <small class="error-msg" id="reg-password-error"></small>
+        </div>
+        <div class="input-group">
+          <input
+            type="password"
+            id="reg-verify-password"
+            placeholder="Confirm Password" />
+          <small class="error-msg" id="reg-verify-password-error"></small>
+        </div>
+        <button type="submit" class="btn-submit">Sign Up</button>
+
+        <div class="form-switch">
+          <p>Already have an account? <a href="./login.html">Sign in now</a></p>
+        </div>
+      </form>
+    </div>
+
+    <script src="./scripts/register.js"></script>
+  </body>
+</html>
