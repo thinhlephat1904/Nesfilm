@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NesFilm</title>
+    <link rel="shortcut icon" href="./assets/icon.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/navbar.css" />
+    <link rel="stylesheet" href="./styles/watch.css" />
+    <link rel="stylesheet" href="./styles/reviews.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+  </head>
+  <body>
+    <div class="backdrop">
+      <img src="./assets/loading.svg" alt="" />
+    </div>
+    <header class="navbar navbar-overlay" id="site-navbar"></header>
+
+    <main class="watch-page">
+      <div class="watch-main">
+        <div class="iframe-container">
+          <iframe
+            title="Video minh họa"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <div id="episodes" class="episodes" hidden></div>
+        <div class="movie-info">
+          <p id="movie-title" class="watch-title"></p>
+          <p id="movie-description"></p>
+          <p id="release-date"></p>
+        </div>
+        <div id="reviews" class="reviews-container"></div>
+      </div>
+      <div id="similar"></div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="./scripts/layout.js"></script>
+    <script type="module" src="./scripts/watch.js"></script>
+  </body>
+</html>

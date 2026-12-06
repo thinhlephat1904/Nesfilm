@@ -1,0 +1,493 @@
+/* =====================================================================
+   ACCOUNT — trang Tài khoản (account.html): menu bên trái + form bên phải
+   [1] Nền trang   [2] Cột trái (menu)   [3] Cột phải (form)   [4] Ảnh đại diện
+   [5] Đổi mật khẩu   [6] Màn hình nhỏ
+   ===================================================================== */
+
+/* ---------- [1] Nền trang: màu đen ---------- */
+body.page-account {
+  background: #000;
+}
+.acc-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 48px;
+  max-width: 1280px;
+  min-height: calc(100vh - 104px);
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+/* ---------- [2] Cột trái: menu quản lý tài khoản ---------- */
+.acc-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  padding: 28px 26px 24px;
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 24px;
+}
+.acc-sidebar-title {
+  margin-bottom: 18px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+.acc-nav {
+  display: flex;
+  flex-direction: column;
+}
+.acc-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 4px;
+  border-bottom: 1px solid #222;
+  color: #adb5bd;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+.acc-nav-item i {
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+.acc-nav-item[aria-disabled="true"] {
+  cursor: default; /* các mục này chưa có trang riêng */
+}
+.acc-nav-item:hover,
+.acc-nav-vip {
+  color: var(--accent);
+}
+.acc-nav-item.active {
+  margin: 0 -6px;
+  padding: 16px 10px;
+  border: 2px solid #e5e7eb;
+  border-width: 2px 0;
+  background: #161616;
+  color: var(--accent);
+  font-weight: 600;
+}
+.acc-nav-item:last-child {
+  border-bottom-width: 2px;
+}
+
+.acc-side-user {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 32px;
+  min-width: 0;
+}
+.acc-side-user .acc-avatar {
+  margin-bottom: 14px;
+}
+.acc-side-user strong,
+.acc-side-user small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.acc-side-user strong {
+  color: #fff;
+  font-size: 17px;
+}
+.acc-side-user small {
+  color: #9aa0a6;
+  font-size: 15px;
+}
+.acc-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin-top: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.acc-logout:hover {
+  color: var(--accent);
+}
+
+/* ---------- [3] Cột phải: form thông tin ---------- */
+.acc-main {
+  min-width: 0;
+}
+.acc-heading {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+}
+.acc-subheading {
+  margin: 8px 0 44px;
+  color: #9aa0a6;
+  font-size: 17px;
+}
+.acc-welcome {
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border: 1px solid rgba(253, 126, 20, 0.5);
+  border-radius: 10px;
+  background: rgba(253, 126, 20, 0.12);
+  color: #ffd8b0;
+}
+.acc-welcome[hidden] {
+  display: none;
+}
+.acc-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 48px;
+  max-width: 1000px;
+}
+.acc-fields {
+  max-width: 680px;
+}
+.acc-field {
+  margin-bottom: 20px;
+}
+.acc-field label,
+.acc-field legend {
+  display: block;
+  margin-bottom: 10px;
+  float: none;
+  width: auto;
+  font-size: 16px;
+  font-weight: 400;
+  color: #9aa0a6;
+}
+.acc-field input[type="text"],
+.acc-field input[type="email"],
+.acc-field input[type="password"] {
+  width: 100%;
+  height: 60px;
+  padding: 0 22px;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  background: #15171d;
+  color: #fff;
+  font-size: 18px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.acc-field input:focus {
+  border-color: var(--accent);
+}
+
+/* Giới tính: 3 nút radio nằm ngang */
+.acc-gender {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  margin: 28px 0 32px;
+  border: 0;
+}
+.acc-gender legend {
+  flex: 0 0 100%;
+  margin-bottom: 4px;
+}
+.acc-gender label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #9aa0a6;
+  font-size: 18px;
+  cursor: pointer;
+}
+.acc-gender input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid #6b7280;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.acc-gender input:checked {
+  border-color: var(--accent);
+  background: radial-gradient(circle, var(--accent) 0 5px, transparent 6px);
+}
+.acc-gender label:has(input:checked) {
+  color: #fff;
+}
+.acc-gender input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.acc-error {
+  display: block;
+  min-height: 18px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #ff8a93;
+}
+.acc-message {
+  min-height: 22px;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.acc-message.is-error {
+  color: #ff8a93;
+}
+.acc-message.is-ok {
+  color: #7ee2a0;
+}
+.acc-submit {
+  padding: 16px 42px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.acc-submit:hover {
+  background: var(--accent-hover);
+}
+.acc-password-hint {
+  margin-top: 52px;
+  color: #9aa0a6;
+  font-size: 18px;
+}
+.acc-inline-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.acc-inline-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- [4] Ảnh đại diện (bên phải form) ---------- */
+.acc-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffa94d, #fd7e14);
+  color: #1a1a1a;
+  font-weight: 800;
+}
+.acc-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.acc-avatar span {
+  line-height: 1;
+}
+.acc-avatar img[hidden],
+.acc-avatar span[hidden] {
+  display: none;
+}
+.acc-avatar-sm {
+  width: 80px;
+  height: 80px;
+  border: 3px solid #2a2a2a;
+  font-size: 34px;
+}
+.acc-avatar-xl {
+  width: 160px;
+  height: 160px;
+  border: 5px solid #e5e7eb;
+  box-shadow: 0 0 0 5px #0f0f0f inset;
+  font-size: 80px;
+}
+.acc-avatar-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-top: 36px;
+}
+.acc-avatar-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  cursor: pointer;
+  transition: color 0.2s;
+  background: none;
+  border: 0;
+}
+.acc-avatar-action:hover {
+  color: var(--accent);
+}
+.acc-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 48px);
+  gap: 12px;
+}
+.acc-presets[hidden] {
+  display: none;
+}
+.acc-preset {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.acc-preset:hover,
+.acc-preset.active {
+  border-color: #fff;
+  transform: scale(1.08);
+}
+.acc-link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ff8a93;
+  font-size: 14px;
+  cursor: pointer;
+}
+.acc-link-btn[hidden] {
+  display: none;
+}
+
+/* ---------- [5] Đổi mật khẩu ---------- */
+.acc-password-panel {
+  max-width: 680px;
+  margin-top: 40px;
+  padding: 24px;
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+}
+.acc-password-panel[hidden] {
+  display: none;
+}
+.acc-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+.acc-title::before {
+  content: "";
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* ---------- [6] Màn hình nhỏ ---------- */
+@media (max-width: 1100px) {
+  .acc-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 28px;
+  }
+  .acc-form-grid {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 28px;
+  }
+}
+@media (max-width: 860px) {
+  .acc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 16px 14px 32px;
+  }
+  /* Menu thành một hàng cuộn ngang, ẩn khối người dùng (đã có trên navbar) */
+  .acc-sidebar {
+    padding: 18px 16px 14px;
+    border-radius: 16px;
+  }
+  .acc-sidebar-title {
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+  .acc-nav {
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .acc-nav-item,
+  .acc-nav-item.active,
+  .acc-nav-item:last-child {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 30px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .acc-nav-item.active {
+    background: #222;
+  }
+  .acc-side-user {
+    display: none;
+  }
+  .acc-logout {
+    margin-top: 10px;
+  }
+  .acc-heading {
+    font-size: 26px;
+  }
+  .acc-subheading {
+    margin-bottom: 24px;
+  }
+  /* Ảnh đại diện lên trên form */
+  .acc-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .acc-avatar-panel {
+    order: -1;
+    padding-top: 0;
+  }
+  .acc-avatar-xl {
+    width: 120px;
+    height: 120px;
+    font-size: 58px;
+  }
+  .acc-password-hint {
+    margin-top: 32px;
+  }
+}
+@media (max-width: 480px) {
+  .acc-field input[type="text"],
+  .acc-field input[type="email"],
+  .acc-field input[type="password"] {
+    height: 52px;
+    font-size: 16px;
+  }
+  .acc-gender {
+    gap: 8px 20px;
+  }
+  .acc-gender label {
+    font-size: 16px;
+  }
+  .acc-submit {
+    width: 100%;
+  }
+}

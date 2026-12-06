@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tìm kiếm - NesFilm</title>
+    <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/navbar.css" />
+    <link rel="stylesheet" href="./styles/search.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+  </head>
+
+  <body>
+    <header class="navbar" id="site-navbar"></header>
+
+    <main class="search-page">
+      <form id="search-form" action="./search.html" method="get" role="search">
+        <h1>Tìm kiếm phim</h1>
+        <div>
+          <button type="submit" aria-label="Tìm kiếm">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <input
+            id="search-input"
+            name="q"
+            type="search"
+            placeholder="Nhập tên phim..."
+            autocomplete="off" />
+        </div>
+      </form>
+
+      <div id="movie-grid">
+        <h1 id="result-heading" class="section-title"></h1>
+        <div id="results" class="card-grid"></div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="./scripts/layout.js"></script>
+    <script type="module" src="./scripts/search.js"></script>
+  </body>
+</html>

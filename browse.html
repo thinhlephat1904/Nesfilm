@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phim - NesFilm</title>
+    <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/navbar.css" />
+    <link rel="stylesheet" href="./styles/movie-rows.css" />
+    <link rel="stylesheet" href="./styles/browse.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+  </head>
+
+  <body>
+    <header class="navbar" id="site-navbar"></header>
+
+    <!-- Trang chung cho Phim lẻ (?type=movie), Phim bộ (?type=series) và kết quả lọc từ menu (?type=all) -->
+    <main class="browse-page movie-sections">
+      <header class="browse-header">
+        <h1 id="browse-title" class="section-title">Phim</h1>
+      </header>
+
+      <!-- Nút mở bảng lọc + bảng lọc (dựng bởi browse.js) -->
+      <div class="browse-toolbar">
+        <button id="filter-toggle" type="button" class="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+          <i class="fa-solid fa-filter" aria-hidden="true"></i> Bộ lọc
+          <span id="filter-count" class="filter-count" hidden></span>
+        </button>
+        <p id="filter-summary" class="filter-summary"></p>
+      </div>
+      <section id="filter-panel" class="filter-panel" aria-label="Bộ lọc phim" hidden></section>
+
+      <!-- MỘT section dạng lưới: hiện 3 dòng, bấm "Xem thêm" để hiện thêm -->
+      <div id="browse-sections" aria-live="polite">
+        <p class="muted-status">Đang tải danh sách phim...</p>
+      </div>
+      <div class="browse-more">
+        <button id="load-more" type="button" class="btn btn-accent" hidden>Xem thêm</button>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="./scripts/layout.js"></script>
+    <script type="module" src="./scripts/browse.js"></script>
+  </body>
+</html>

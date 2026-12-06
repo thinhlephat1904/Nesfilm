@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NesFilm</title>
+    <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/navbar.css" />
+    <link rel="stylesheet" href="./styles/movie-form.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+  </head>
+  <body>
+    <header class="navbar" id="site-navbar"></header>
+
+
+    <main class="mf-page">
+      <div class="mf-container">
+        <header class="mf-header">
+          <h1 id="form-heading">Thêm phim mới</h1>
+          <p id="form-subheading">
+            Điền thông tin bên dưới, bản xem trước bên phải sẽ cập nhật ngay khi bạn nhập.
+          </p>
+        </header>
+
+        <div class="mf-layout">
+          <form id="movie-form" novalidate>
+            <p id="form-message" class="mf-message" role="alert"></p>
+
+            <section class="mf-card">
+              <h2 class="mf-card-title">
+                <i class="fa-solid fa-circle-info"></i> Thông tin phim
+              </h2>
+
+              <div class="mf-field">
+                <label for="title" class="required">Tên phim</label>
+                <input id="title" type="text" maxlength="120" placeholder="Ví dụ: Hành trình về phía Tây" />
+              </div>
+
+              <div class="mf-row">
+                <div class="mf-field">
+                  <label for="release_date" class="required">Ngày ra mắt</label>
+                  <input id="release_date" type="date" />
+                </div>
+                <div class="mf-field">
+                  <label for="genres">Thể loại</label>
+                  <input id="genres" type="text" placeholder="Phiêu lưu, Bí ẩn" />
+                  <small>Ngăn cách bằng dấu phẩy</small>
+                </div>
+              </div>
+
+              <div class="mf-row">
+                <div class="mf-field">
+                  <label for="type">Loại phim</label>
+                  <select id="type">
+                    <option value="movie">Phim lẻ</option>
+                    <option value="series">Phim bộ</option>
+                  </select>
+                </div>
+                <div class="mf-field">
+                  <label for="runtime" id="runtime-label">Thời lượng (phút)</label>
+                  <input id="runtime" type="number" min="1" max="600" placeholder="120" />
+                </div>
+              </div>
+
+              <div class="mf-row" id="series-fields" hidden>
+                <div class="mf-field">
+                  <label for="seasons">Số mùa</label>
+                  <input id="seasons" type="number" min="1" max="50" placeholder="1" />
+                </div>
+                <div class="mf-field">
+                  <label for="episodes">Số tập</label>
+                  <input id="episodes" type="number" min="1" max="2000" placeholder="12" />
+                </div>
+              </div>
+
+              <div class="mf-row">
+                <div class="mf-field">
+                  <label for="country">Quốc gia</label>
+                  <input id="country" type="text" placeholder="Việt Nam" />
+                </div>
+                <div class="mf-field">
+                  <label for="director">Đạo diễn</label>
+                  <input id="director" type="text" placeholder="Tên đạo diễn" />
+                </div>
+              </div>
+
+              <div class="mf-field">
+                <label for="overview" class="required">Mô tả</label>
+                <textarea id="overview" rows="5" placeholder="Tóm tắt nội dung phim…"></textarea>
+              </div>
+
+              <div class="mf-field">
+                <label for="cast">Diễn viên</label>
+                <input id="cast" type="text" placeholder="Linh, Bảo, Mai" />
+                <small>Ngăn cách bằng dấu phẩy</small>
+              </div>
+            </section>
+
+            <section class="mf-card">
+              <h2 class="mf-card-title">
+                <i class="fa-regular fa-image"></i> Hình ảnh
+              </h2>
+
+              <div class="mf-field">
+                <label for="poster-url">Poster <span class="mf-tag">ảnh dọc · bỏ trống sẽ dùng backdrop</span></label>
+                <div class="mf-image-row">
+                  <input id="poster-url" type="text" placeholder="Dán đường dẫn ảnh (https://…)" />
+                  <label class="mf-upload">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    <span>Chọn ảnh</span>
+                    <input id="poster-file" type="file" accept="image/*" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="mf-field">
+                <label for="backdrop-url">Backdrop <span class="mf-tag">ảnh ngang · bỏ trống sẽ dùng poster</span></label>
+                <div class="mf-image-row">
+                  <input id="backdrop-url" type="text" placeholder="Dán đường dẫn ảnh (https://…)" />
+                  <label class="mf-upload">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    <span>Chọn ảnh</span>
+                    <input id="backdrop-file" type="file" accept="image/*" />
+                  </label>
+                </div>
+                <small>Để trống ảnh nào thì dùng ảnh mặc định.</small>
+              </div>
+            </section>
+
+            <div class="mf-actions">
+              <button type="submit" class="btn mf-submit">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span id="submit-label">Lưu phim</span>
+              </button>
+              <a id="cancel-btn" class="btn mf-cancel" href="./index.html">Hủy</a>
+            </div>
+          </form>
+
+          <aside class="mf-aside" aria-label="Xem trước phim">
+            <p class="mf-aside-label">Xem trước</p>
+            <article class="mf-preview-card">
+              <div class="mf-pv-backdrop">
+                <img id="backdrop-preview" alt="" hidden />
+              </div>
+              <div class="mf-pv-body">
+                <div class="mf-pv-poster">
+                  <i class="fa-solid fa-film"></i>
+                  <img id="poster-preview" alt="" hidden />
+                </div>
+                <div class="mf-pv-text">
+                  <h3 id="preview-title" class="is-empty">Tên phim</h3>
+                  <p id="preview-meta" class="is-empty">Ngày ra mắt</p>
+                  <div id="preview-genres" class="mf-chips"></div>
+                </div>
+              </div>
+              <p id="preview-overview" class="mf-pv-overview is-empty">
+                Mô tả phim sẽ hiện ở đây…
+              </p>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="./scripts/layout.js"></script>
+    <script type="module" src="./scripts/movie-form.js"></script>
+  </body>
+</html>

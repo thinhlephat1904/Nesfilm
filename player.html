@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Video demo</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #111;
+        color: #eee;
+        font:
+          16px Arial,
+          sans-serif;
+        margin: 0;
+      }
+
+      main {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      video {
+        width: 100%;
+        max-height: 70vh;
+        background: #000;
+      }
+
+      p {
+        margin: 0 18px 12px;
+        font-size: 13px;
+        color: #c5c5c5;
+      }
+
+      #title {
+        font-size: 19px;
+        font-weight: bold;
+        margin: 10px 18px 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <p id="title">Video minh họa</p>
+      <video controls playsinline preload="none" poster="./assets/hero-img.jpg">
+        <source
+          src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+          type="video/mp4" />
+      </video>
+      <p>
+        Video CC0 minh họa kỹ thuật iframe — không phải phim/trailer của tác
+        phẩm phía trên. Nếu không có Internet, khung video có thể không phát.
+      </p>
+    </main>
+    <script>
+      document.querySelector("#title").textContent =
+        "Video minh họa cho: " +
+        (new URLSearchParams(location.search).get("title") || "phim");
+    </script>
+  </body>
+</html>

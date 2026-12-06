@@ -1,0 +1,32 @@
+// =====================================================================
+// API-CONFIG — cấu hình nguồn dữ liệu phim (TMDB: themoviedb.org)
+//
+// Cách bật API (chọn 1 trong 2):
+//   A. Dùng proxy của bạn (KHUYẾN NGHỊ khi đưa lên mạng):
+//        TMDB_PROXY_URL = "https://ten-mien-cua-ban/tmdb"
+//      Proxy tự gắn API key ở phía server, trình duyệt không thấy key.
+//   B. Dùng key trực tiếp (chỉ nên dùng khi học / chạy máy cá nhân):
+//        - Dán key vào TMDB_API_KEY bên dưới, HOẶC
+//        - Mở Console của trình duyệt và gõ:
+//            localStorage.setItem("tmdbApiKey", "KEY_CỦA_BẠN")
+//      Chấp nhận cả API Key (v3) lẫn Read Access Token (v4).
+//
+// Không cấu hình gì: trang tự dùng dữ liệu mẫu trong data/movies.json.
+// =====================================================================
+export const API_CONFIG = {
+  TMDB_BASE_URL: "https://api.themoviedb.org/3",
+  TMDB_IMAGE_URL: "https://image.tmdb.org/t/p",
+  TMDB_PROXY_URL: "",
+  TMDB_API_KEY: "",
+  LANGUAGE: "vi-VN",
+};
+
+export function getApiKey() {
+  try {
+    return localStorage.getItem("tmdbApiKey") || API_CONFIG.TMDB_API_KEY;
+  } catch {
+    return API_CONFIG.TMDB_API_KEY;
+  }
+}
+
+export const isApiEnabled = () => Boolean(API_CONFIG.TMDB_PROXY_URL || getApiKey());

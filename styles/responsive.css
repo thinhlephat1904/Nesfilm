@@ -1,0 +1,248 @@
+/* =====================================================================
+   RESPONSIVE — điểm ngắt chung cho các trang (nạp CUỐI CÙNG)
+   Navbar có responsive riêng trong navbar.css; account / movie-form / auth
+   có responsive riêng ngay trong file của chúng.
+     [1] ≤ 1024px  máy tính bảng ngang / laptop nhỏ
+     [2] ≤ 800px   máy tính bảng dọc
+     [3] ≤ 480px   điện thoại
+   ===================================================================== */
+
+/* ---------- [1] ≤ 1024px ---------- */
+@media (max-width: 1024px) {
+  /* Trang chủ */
+  .hero-section {
+    gap: 16px;
+    padding: 0 28px;
+  }
+  .hero-section-info {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .hero-section-info-title {
+    font-size: 40px;
+  }
+  .hero-preview-img-container {
+    flex: 0 0 auto;
+  }
+  .hero-preview-img-container img {
+    width: 200px;
+  }
+  .movie-sections {
+    padding: 22px 24px 0;
+  }
+
+  /* Chi tiết phim */
+  .banner-container {
+    padding: 160px 40px 0;
+  }
+  .casts-container,
+  .reviews-container,
+  #similar {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  .info-page .casts-container {
+    margin-top: 40px;
+  }
+
+  /* Xem phim: cột phim tương tự hẹp hơn */
+  .watch-page {
+    gap: 24px;
+    padding: 80px 24px;
+  }
+  #similar {
+    flex-basis: 280px;
+  }
+}
+
+/* ---------- [2] ≤ 800px ---------- */
+@media (max-width: 800px) {
+  /* Trang chủ: banner xếp dọc, bỏ poster nhỏ */
+  .hero-section {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    height: auto;
+    min-height: 520px;
+    padding: 96px 20px 64px;
+  }
+  .hero-section-info {
+    flex: 0 0 auto;
+  }
+  .hero-section-info-title {
+    font-size: 32px;
+  }
+  .hero-section-info-description {
+    font-size: 15px;
+    line-height: 23px;
+    text-align: left;
+  }
+  .hero-preview-img-container {
+    display: none;
+  }
+  .movie-row .movie-card {
+    flex-basis: 140px;
+  }
+  .section-title {
+    font-size: 24px;
+  }
+  .section-title::before {
+    height: 24px;
+  }
+
+  /* Chi tiết phim: poster trên, thông tin dưới */
+  .banner-container {
+    flex-direction: column;
+    align-items: center;
+    padding: 110px 20px 0;
+  }
+  .banner-preview-img-container {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 220px;
+  }
+  .banner-info-container {
+    width: 100%;
+  }
+  .info-title {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .info-overview {
+    font-size: 16px;
+    line-height: 26px;
+    text-align: left;
+  }
+  .casts-container,
+  .reviews-container,
+  #similar {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .casts-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 14px;
+  }
+  .cast-photo {
+    width: 80px;
+    height: 80px;
+  }
+  .info-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  /* Xem phim: trình phát trên, phim tương tự dưới */
+  .watch-page {
+    flex-direction: column;
+    padding: 76px 16px 24px;
+  }
+  #similar {
+    flex-basis: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  #similar .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+  .watch-page .reviews-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .episode-list {
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    max-height: 180px;
+  }
+
+  /* Tìm kiếm */
+  .search-page {
+    margin: 8px;
+    padding-top: 28px;
+  }
+  #search-form {
+    margin: 0 16px;
+  }
+  #search-form h1 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  #search-form input {
+    padding-left: 52px;
+    font-size: 18px;
+  }
+  #movie-grid {
+    margin: 28px 14px 36px;
+  }
+  #movie-grid > .section-title {
+    font-size: 22px;
+  }
+  #results {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 14px;
+  }
+
+  /* Footer: 2 cột x 2 hàng */
+  footer {
+    padding: 40px 6vw 48px;
+  }
+  .footer-inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+    padding-bottom: 56px; /* chừa chỗ cho nút chatbot nổi */
+  }
+}
+
+/* ---------- [3] ≤ 480px ---------- */
+@media (max-width: 480px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+  .hero-section {
+    min-height: 480px;
+    padding: 88px 16px 56px;
+  }
+  .hero-section-info-title {
+    font-size: 28px;
+  }
+  .action-buttons-container .btn {
+    padding: 9px 18px;
+    font-size: 14px;
+  }
+  .movie-sections {
+    padding: 18px 14px 0;
+  }
+  .movie-row {
+    gap: 12px;
+  }
+  .movie-row .movie-card {
+    flex-basis: 120px;
+  }
+  .movie-card p {
+    font-size: 13px;
+  }
+  .banner-container {
+    padding-top: 96px;
+  }
+  .info-title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .info-facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+  }
+  .banner-info-action-btn .btn {
+    padding: 9px 18px;
+    font-size: 14px;
+  }
+  .reviews-container {
+    padding-top: 28px;
+  }
+  .rv-star {
+    padding: 6px 4px; /* vùng chạm ≥ 44px */
+    font-size: 32px;
+  }
+  .api-lab {
+    padding: 18px;
+  }
+}

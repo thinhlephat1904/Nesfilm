@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tài khoản - NesFilm</title>
+    <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/navbar.css" />
+    <link rel="stylesheet" href="./styles/account.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+  </head>
+
+  <body class="page-account" data-requires-auth>
+    <header class="navbar" id="site-navbar"></header>
+
+    <main class="acc-layout">
+      <!-- Cột trái: menu quản lý tài khoản + thông tin người dùng -->
+      <aside class="acc-sidebar">
+        <h2 class="acc-sidebar-title">Quản lý tài khoản</h2>
+
+        <nav class="acc-nav" aria-label="Quản lý tài khoản">
+          <a class="acc-nav-item acc-nav-vip" href="#" aria-disabled="true"><i class="fa-solid fa-crown" aria-hidden="true"></i> Gói đăng ký</a>
+          <a class="acc-nav-item" href="#" aria-disabled="true"><i class="fa-regular fa-heart" aria-hidden="true"></i> Yêu thích</a>
+          <a class="acc-nav-item" href="#" aria-disabled="true"><i class="fa-regular fa-bookmark" aria-hidden="true"></i> Danh sách</a>
+          <a class="acc-nav-item" href="#" aria-disabled="true"><i class="fa-regular fa-circle-play" aria-hidden="true"></i> Xem tiếp</a>
+          <a class="acc-nav-item" href="#" aria-disabled="true"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Cài đặt tiện ích</a>
+          <a class="acc-nav-item active" href="./account.html" aria-current="page"><i class="fa-regular fa-user" aria-hidden="true"></i> Tài khoản</a>
+        </nav>
+
+        <div class="acc-side-user">
+          <div class="acc-avatar acc-avatar-sm" aria-hidden="true"><img id="side-avatar-img" alt="" hidden /><span id="side-avatar-initial"></span></div>
+          <strong id="side-name"></strong>
+          <small id="side-email"></small>
+        </div>
+
+        <button type="button" id="acc-logout" class="acc-logout"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Thoát</button>
+      </aside>
+
+      <!-- Cột phải: thông tin tài khoản -->
+      <section class="acc-main">
+        <h1 class="acc-heading">Tài khoản</h1>
+        <p class="acc-subheading">Cập nhật thông tin tài khoản</p>
+
+        <p id="acc-welcome" class="acc-welcome" role="status" hidden>
+          <i class="fa-solid fa-party-horn" aria-hidden="true"></i>
+          Chào mừng bạn đến với NesFilm! Hãy hoàn thiện thông tin tài khoản bên dưới.
+        </p>
+
+        <form id="account-form" class="acc-form-grid" novalidate>
+          <div class="acc-fields">
+            <div class="acc-field">
+              <label for="acc-email-input">Email</label>
+              <input id="acc-email-input" type="email" autocomplete="email" />
+              <small class="acc-error" id="acc-email-error"></small>
+            </div>
+
+            <div class="acc-field">
+              <label for="acc-display-name">Tên hiển thị</label>
+              <input id="acc-display-name" type="text" maxlength="40" autocomplete="name" />
+              <small class="acc-error" id="acc-display-name-error"></small>
+            </div>
+
+            <fieldset class="acc-field acc-gender">
+              <legend>Giới tính</legend>
+              <label><input type="radio" name="gender" value="male" /> <span>Nam</span></label>
+              <label><input type="radio" name="gender" value="female" /> <span>Nữ</span></label>
+              <label><input type="radio" name="gender" value="" checked /> <span>Không xác định</span></label>
+            </fieldset>
+
+            <p class="acc-message" id="account-message" role="status"></p>
+            <button type="submit" class="acc-submit">Cập nhật</button>
+
+            <p class="acc-password-hint">Đổi mật khẩu, nhấn vào <button type="button" id="open-password" class="acc-inline-link" aria-expanded="false" aria-controls="password-panel">đây</button></p>
+          </div>
+
+          <!-- Ảnh đại diện -->
+          <div class="acc-avatar-panel">
+            <div class="acc-avatar acc-avatar-xl" aria-hidden="true"><img id="pf-avatar-preview" alt="" hidden /><span id="pf-avatar-initial"></span></div>
+            <button type="button" id="open-presets" class="acc-avatar-action" aria-expanded="false" aria-controls="preset-list">
+              <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i> Ảnh có sẵn
+            </button>
+            <div id="preset-list" class="acc-presets" hidden></div>
+            <label class="acc-avatar-action">
+              <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i> Tải ảnh lên
+              <input id="pf-avatar-file" type="file" accept="image/*" hidden />
+            </label>
+            <button type="button" id="pf-avatar-remove" class="acc-link-btn" hidden>Xóa ảnh</button>
+            <small class="acc-error" id="pf-avatar-error"></small>
+          </div>
+        </form>
+
+        <!-- Đổi mật khẩu: hiện khi bấm "đây" -->
+        <form id="password-form" class="acc-password-panel" novalidate hidden>
+          <h2 class="acc-title">Đổi mật khẩu</h2>
+          <div class="acc-field">
+            <label for="acc-current-password">Mật khẩu hiện tại</label>
+            <input id="acc-current-password" type="password" autocomplete="current-password" />
+            <small class="acc-error" id="acc-current-password-error"></small>
+          </div>
+          <div class="acc-field">
+            <label for="acc-new-password">Mật khẩu mới</label>
+            <input id="acc-new-password" type="password" autocomplete="new-password" />
+            <small class="acc-error" id="acc-new-password-error"></small>
+          </div>
+          <div class="acc-field">
+            <label for="acc-confirm-password">Xác nhận mật khẩu mới</label>
+            <input id="acc-confirm-password" type="password" autocomplete="new-password" />
+            <small class="acc-error" id="acc-confirm-password-error"></small>
+          </div>
+          <p class="acc-message" id="password-message" role="status"></p>
+          <button type="submit" class="acc-submit">Đổi mật khẩu</button>
+        </form>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="./scripts/layout.js"></script>
+    <script type="module" src="./scripts/account.js"></script>
+  </body>
+</html>

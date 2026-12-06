@@ -1,0 +1,205 @@
+/* =====================================================================
+   REVIEWS — Nhận xét & Đánh giá 1–5 sao (info.html, watch.html)
+   [1] Ngôi sao   [2] Tóm tắt điểm   [3] Form   [4] Danh sách   [5] Màn hình nhỏ
+   ===================================================================== */
+#reviews {
+  padding: 8px 0 24px;
+}
+
+/* ---------- [1] Ngôi sao ---------- */
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #495057;
+  font-size: 14px;
+}
+.stars .on {
+  color: #ffc107;
+}
+
+/* ---------- [2] Tóm tắt điểm ---------- */
+.rv-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  border: 1px solid #2a2f3a;
+  border-radius: 10px;
+  background: #11141b;
+}
+.rv-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 110px;
+}
+.rv-score strong {
+  color: #fff;
+  font-size: 44px;
+  line-height: 1;
+}
+.rv-score small {
+  color: #adb5bd;
+}
+.rv-bars {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rv-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #adb5bd;
+}
+.rv-bar-label {
+  width: 40px;
+}
+.rv-bar {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #2a2f3a;
+}
+.rv-bar span {
+  display: block;
+  height: 100%;
+  background: #ffc107;
+}
+.rv-bar-count {
+  width: 24px;
+  text-align: right;
+}
+
+/* ---------- [3] Form ---------- */
+.rv-form,
+.rv-login {
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border: 1px solid #2a2f3a;
+  border-radius: 10px;
+  background: #11141b;
+}
+.rv-login a {
+  color: var(--accent);
+  font-weight: 700;
+}
+.rv-form h3 {
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 18px;
+}
+.rv-picker {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.rv-star {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: #495057;
+  font-size: 30px; /* đủ lớn để chạm bằng ngón tay */
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s, transform 0.15s;
+}
+.rv-star.on {
+  color: #ffc107;
+}
+.rv-star:hover {
+  transform: scale(1.12);
+}
+.rv-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #495057;
+  border-radius: 8px;
+  outline: none;
+  background: #212529;
+  color: #fff;
+  font: inherit;
+  resize: vertical;
+}
+.rv-form textarea:focus {
+  border-color: var(--accent);
+}
+.rv-counter {
+  display: block;
+  margin-top: 4px;
+  color: #6b7280;
+  text-align: right;
+}
+.rv-error {
+  min-height: 20px;
+  margin: 4px 0;
+  color: #ff8a93;
+  font-size: 14px;
+}
+.rv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- [4] Danh sách ---------- */
+.rv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rv-item {
+  display: flex;
+  gap: 12px;
+}
+.rv-avatar {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fd7e14, #dc3545);
+  color: #fff;
+  font-weight: 700;
+}
+.rv-body {
+  min-width: 0;
+}
+.rv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.rv-head strong {
+  color: #fff;
+}
+.rv-head time {
+  color: #6b7280;
+  font-size: 13px;
+}
+.rv-body p {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* ---------- [5] Màn hình nhỏ ---------- */
+@media (max-width: 480px) {
+  .rv-summary,
+  .rv-form,
+  .rv-login {
+    padding: 14px;
+  }
+  .rv-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

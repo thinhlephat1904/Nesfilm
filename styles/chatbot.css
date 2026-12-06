@@ -1,0 +1,293 @@
+/* =====================================================================
+   CHATBOT — nút chat nổi + khung trò chuyện (scripts/chatbot.js, nạp file CSS này)
+   [1] Nút nổi   [2] Khung chat   [3] Tin nhắn   [4] Thẻ phim   [5] Ô nhập   [6] Điện thoại
+   ===================================================================== */
+
+/* ---------- [1] Nút nổi ---------- */
+.chatbot {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1200;
+}
+.chatbot-fab {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(253, 126, 20, 0.45);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+.chatbot-fab:hover {
+  background: var(--accent-hover);
+  transform: scale(1.07);
+}
+.chatbot-fab svg {
+  width: 28px;
+  height: 28px;
+}
+.chatbot.open .chatbot-fab {
+  display: none; /* đang mở khung thì dùng nút đóng trên khung */
+}
+
+/* ---------- [2] Khung chat ---------- */
+.chatbot-panel {
+  display: flex;
+  flex-direction: column;
+  width: 370px;
+  height: min(540px, calc(100vh - 44px));
+  overflow: hidden;
+  background: #0f1015;
+  border: 1px solid #2a2d37;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
+}
+.chatbot-panel[hidden] {
+  display: none;
+}
+.chatbot-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #fd7e14, #dc3545);
+  color: #fff;
+}
+.chatbot-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+.chatbot-avatar svg {
+  width: 20px;
+  height: 20px;
+}
+.chatbot-head-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.chatbot-head-text small {
+  opacity: 0.85;
+  font-size: 12px;
+}
+.chatbot-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.chatbot-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.chatbot-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- [3] Tin nhắn ---------- */
+.chatbot-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  overflow-y: auto;
+}
+.chat-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 92%;
+}
+.chat-msg.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.chat-msg.bot {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+.chat-bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.chat-msg.user .chat-bubble {
+  border-bottom-right-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+}
+.chat-msg.bot .chat-bubble {
+  border-bottom-left-radius: 4px;
+  background: #1c1f28;
+  color: #e5e7eb;
+}
+.chat-msg.typing .chat-bubble {
+  color: #9aa0a6;
+  font-style: italic;
+}
+
+/* ---------- [4] Thẻ phim trong câu trả lời ---------- */
+.chat-movies {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.chat-movie {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border: 1px solid #262a35;
+  border-radius: 10px;
+  background: #14161d;
+  color: #fff;
+  transition: border-color 0.2s;
+}
+.chat-movie:hover {
+  border-color: var(--accent);
+}
+.chat-movie img {
+  flex-shrink: 0;
+  width: 42px;
+  height: 58px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #222;
+}
+.chat-movie-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.chat-movie-title {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-movie-meta {
+  overflow: hidden;
+  color: #9aa0a6;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-more {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.chat-more:hover {
+  color: #fff;
+}
+
+/* ---------- [5] Gợi ý nhanh + ô nhập ---------- */
+.chatbot-suggest {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+  overflow-x: auto;
+  border-top: 1px solid #1d2029;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-x; /* vuốt ngang trên điện thoại */
+}
+.chatbot-chip {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border: 1px solid #3a3f4b;
+  border-radius: 20px;
+  background: #14161d;
+  color: #cbd5e1;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.chatbot-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.chatbot-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid #1d2029;
+}
+.chatbot-form input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid #2f3340;
+  border-radius: 21px;
+  background: #14161d;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+.chatbot-form input:focus {
+  border-color: var(--accent);
+}
+.chatbot-form button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.chatbot-form button:hover {
+  background: var(--accent-hover);
+}
+.chatbot-form button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- [6] Điện thoại: khung chiếm gần hết màn hình ---------- */
+@media (max-width: 480px) {
+  .chatbot {
+    right: 14px;
+    bottom: 14px;
+  }
+  .chatbot.open {
+    inset: 0;
+    right: 0;
+    bottom: 0;
+  }
+  .chatbot-panel {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+}

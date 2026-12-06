@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NesFilm</title>
+    <link rel="shortcut icon" href="./assets/icon.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/navbar.css" />
+    <link rel="stylesheet" href="./styles/info.css" />
+    <link rel="stylesheet" href="./styles/reviews.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+  </head>
+  <body>
+    <div class="backdrop">
+      <img src="./assets/loading.svg" alt="" />
+    </div>
+    <header class="navbar navbar-overlay" id="site-navbar"></header>
+
+    <main class="info-page">
+      <div class="background-img"></div>
+      <div class="banner-container">
+        <div class="banner-preview-img-container">
+          <img id="preview-img" alt="" />
+        </div>
+        <div class="banner-info-container">
+          <span id="type-badge" class="type-badge"></span>
+          <p id="movie-title" class="info-title"></p>
+          <div id="movie-ratings" class="info-ratings"></div>
+          <p id="movie-description" class="info-overview"></p>
+          <dl id="movie-facts" class="info-facts"></dl>
+          <div class="banner-info-action-btn">
+            <a id="watch-now-btn" class="btn btn-accent">
+              <i class="fa-regular fa-circle-play"></i>
+              <span>Watch Now</span>
+            </a>
+            <a id="edit-movie-btn" class="btn btn-ghost" hidden>
+              <i class="fa-solid fa-pen-to-square"></i>
+              <span>Sửa phim</span>
+            </a>
+          </div>
+          <div id="genres"></div>
+        </div>
+      </div>
+      <div class="casts-container">
+        <h2 class="casts-title section-title">Diễn viên</h2>
+
+        <div class="casts-grid"></div>
+      </div>
+
+      <div id="reviews" class="reviews-container"></div>
+
+      <div id="similar"></div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="./scripts/layout.js"></script>
+    <script type="module" src="./scripts/info.js"></script>
+  </body>
+</html>

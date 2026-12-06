@@ -1,0 +1,85 @@
+/* =====================================================================
+   MOVIE-ROWS — section phim dạng MỘT hàng cuộn ngang (trang chủ + Phim lẻ / Phim bộ)
+   [1] Khu vực các section   [2] Tiêu đề + nút mũi tên   [3] Hàng phim cuộn ngang
+   ===================================================================== */
+
+/* ---------- [1] Khu vực các section (nền đen) ---------- */
+.movie-sections {
+  padding: 25px 3vw 0; /* không chừa khoảng trống phía dưới: nội dung sát footer */
+  background: #000;
+}
+.section {
+  margin-bottom: 30px;
+}
+.section:last-child {
+  margin-bottom: 0;
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.section-head .section-title {
+  margin: 0;
+}
+
+/* Nút mũi tên trái/phải (ẩn trên màn hình cảm ứng, vì đã vuốt được) */
+.row-arrows {
+  display: flex;
+  gap: 8px;
+}
+.row-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #495057;
+  border-radius: 50%;
+  background: #1a1d24;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.row-arrow:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.row-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@media (hover: none) {
+  .row-arrows {
+    display: none;
+  }
+}
+
+/* ---------- [3] Hàng phim cuộn ngang ---------- */
+/* Mọi section chỉ có MỘT hàng, không bao giờ xuống dòng: phim dư thì cuộn/kéo ngang.
+   Padding trên-dưới chừa chỗ để thẻ phóng to khi rê chuột không bị cắt. */
+.movie-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  padding: 10px 2px 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+.movie-row .movie-card {
+  flex: 0 0 170px; /* chiều rộng cố định, không co lại */
+  scroll-snap-align: start;
+}
+@media (hover: hover) {
+  .movie-row {
+    cursor: grab;
+  }
+}
+.movie-row.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  scroll-snap-type: none;
+}

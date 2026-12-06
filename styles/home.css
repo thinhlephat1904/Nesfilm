@@ -1,0 +1,121 @@
+/* =====================================================================
+   HOME — trang chủ
+   [1] Hero (banner tự đổi phim)
+   Các section phim (hàng cuộn ngang) nằm trong movie-rows.css
+   ===================================================================== */
+
+/* ---------- [1] Hero ---------- */
+.hero-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  height: 700px;
+  padding: 0 40px;
+  overflow: hidden;
+  background: #000;
+}
+/* Lớp phủ tối để chữ dễ đọc trên ảnh */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to left, rgba(var(--navy), 0.35) 0, transparent 15%),
+    linear-gradient(to top, rgba(var(--navy), 0.55) 0, transparent 35%),
+    linear-gradient(to right, rgba(var(--navy), 0.75) 0, transparent 70%);
+  pointer-events: none;
+}
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.95;
+  transition: opacity 0.5s;
+}
+.hero-section-info {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex: 0 0 560px;
+  align-items: center;
+  justify-content: flex-start;
+}
+.hero-section-info > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  transition: opacity 0.5s;
+}
+.hero-section-info-title {
+  max-width: 576px;
+  margin: 0;
+  color: #fff;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.hero-section-info-description {
+  max-width: 576px;
+  margin: 0;
+  color: var(--gray-200);
+  font-size: 17px;
+  line-height: 26px;
+  text-align: justify;
+}
+.action-buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero-preview-img-container {
+  position: relative;
+  z-index: 10; /* nằm TRÊN lớp phủ tối của hero (z-index 1) nên ảnh không bị mờ */
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  transition: opacity 0.5s;
+}
+.hero-preview-img-container img {
+  width: 260px;
+  border-radius: 8px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
+}
+/* Đang đổi phim: mờ dần (home.js thêm/bớt class này) */
+.hero-section.is-changing .hero-image,
+.hero-section.is-changing .hero-section-info > div,
+.hero-section.is-changing .hero-preview-img-container {
+  opacity: 0;
+}
+.hero-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.hero-dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.hero-dots button.active {
+  width: 28px;
+  border-radius: 5px;
+  background: var(--accent);
+}

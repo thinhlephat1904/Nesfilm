@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NesFilm</title>
+    <link rel="stylesheet" href="./styles/auth.css" />
+  </head>
+  <body>
+    <div class="overlay"></div>
+    <div class="main-container">
+      <!-- Form Đăng Nhập -->
+      <form class="form-box" id="login-form">
+        <h2>Sign in</h2>
+        <div class="input-group">
+          <input
+            type="text"
+            id="login-username"
+            placeholder="Username or Email"
+            required />
+          <small class="error-msg" id="login-username-error"></small>
+        </div>
+        <div class="input-group">
+          <input
+            type="password"
+            id="login-password"
+            placeholder="Password"
+            required />
+          <small class="error-msg" id="login-password-error"></small>
+        </div>
+        <button type="submit" class="btn-submit">Sign in</button>
+
+        <div class="form-help">
+          <label><input type="checkbox" id="login-remember" checked /> Remember me</label>
+          <a href="#">Need help?</a>
+        </div>
+
+        <div class="form-switch">
+          <p>Don't have an account? <a href="./register.html">Sign up</a></p>
+        </div>
+      </form>
+    </div>
+
+    <script type="module" src="./scripts/login.js"></script>
+  </body>
+</html>

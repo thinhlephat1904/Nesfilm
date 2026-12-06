@@ -1,0 +1,184 @@
+/* =====================================================================
+   INFO — trang chi tiết phim (info.html)
+   [1] Khung trang & ảnh bìa   [2] Banner (poster + thông tin chi tiết)
+   [3] Thể loại   [4] Diễn viên   [5] Nhận xét & đánh giá   [6] Phim tương tự
+   ===================================================================== */
+
+/* ---------- [1] Khung trang & ảnh bìa (backdrop) phía sau banner ---------- */
+.info-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #000;
+}
+.background-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 560px;
+  opacity: 0.7;
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  mask-image: linear-gradient(#000, transparent);
+}
+
+/* ---------- [2] Banner ---------- */
+.banner-container {
+  display: flex;
+  gap: 20px;
+  padding: 208px 80px 0;
+}
+.banner-preview-img-container {
+  display: flex;
+  flex: 0 0 300px;
+  align-items: flex-start;
+  justify-content: center;
+}
+.banner-preview-img-container img {
+  width: 100%;
+  max-width: 280px;
+  border-radius: 12px;
+}
+.banner-info-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.info-title {
+  margin: 0;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 40px;
+}
+.info-overview {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  text-align: justify;
+}
+.banner-info-action-btn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.banner-info-action-btn .btn[hidden] {
+  display: none;
+}
+
+/* Nhãn loại phim, điểm đánh giá, bảng thông tin chi tiết */
+.type-badge {
+  align-self: flex-start;
+  padding: 3px 12px;
+  border-radius: 30px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.info-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+.tmdb-score {
+  padding: 2px 10px;
+  border: 1px solid #495057;
+  border-radius: 6px;
+}
+.info-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 24px;
+  margin: 0;
+  max-width: 720px;
+}
+.info-facts dt {
+  color: #9aa0a6;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.info-facts dd {
+  margin: 0;
+  color: #fff;
+}
+
+/* ---------- [3] Thể loại ---------- */
+#genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#genres span {
+  padding: 4px 12px;
+  border: 1px solid #495057;
+  border-radius: 30px;
+  background: #212529;
+  color: #fff;
+  font-size: 14px;
+}
+
+/* ---------- [4] Diễn viên (ảnh tròn + tên + vai diễn) ---------- */
+.casts-container {
+  margin-top: 48px;
+  padding: 0 80px;
+}
+.casts-title {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+.casts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 20px;
+}
+.cast-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.cast-photo {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1a1d24;
+}
+.cast-initial {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #fd7e14, #dc3545);
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+}
+.cast-name {
+  color: #fff;
+  font-size: 15px;
+}
+
+/* ---------- [5] Nhận xét & đánh giá (giao diện trong reviews.css) ---------- */
+.reviews-container {
+  padding: 40px 80px 0;
+}
+
+/* ---------- [6] Phim tương tự: thẻ ngang (poster nhỏ + tên) ---------- */
+#similar {
+  padding: 40px 80px 32px;
+}
+#similar .card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px 16px;
+}
+

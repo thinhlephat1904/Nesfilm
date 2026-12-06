@@ -1,0 +1,74 @@
+/* =====================================================================
+   SEARCH — trang tìm kiếm (search.html)
+   [1] Khung trang   [2] Ô tìm kiếm   [3] Kết quả
+   ===================================================================== */
+
+/* ---------- [1] Khung trang ---------- */
+.search-page {
+  margin: 16px;
+  padding: 36px 0 8px;
+  background: #000;
+}
+
+/* ---------- [2] Ô tìm kiếm ---------- */
+#search-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 32px;
+}
+#search-form h1 {
+  margin-bottom: 24px;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 36px;
+  text-align: center;
+}
+#search-form > div {
+  position: relative;
+  width: 100%;
+  max-width: 576px;
+}
+#search-form button {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  transform: translateY(-50%);
+}
+#search-form input {
+  width: 100%;
+  padding: 12px 12px 12px 56px;
+  border: 1px solid #495057;
+  border-radius: 30px;
+  outline: none;
+  background: #212529;
+  color: var(--gray-100);
+  font-size: 24px;
+  line-height: 32px;
+  transition: border-color 0.2s;
+}
+#search-form input:focus {
+  border-color: var(--accent);
+}
+#search-form input::placeholder {
+  color: #6b7280;
+}
+
+/* ---------- [3] Kết quả ---------- */
+#movie-grid {
+  margin: 48px 48px 56px;
+}
+#movie-grid > .section-title {
+  margin-bottom: 0;
+}
+#results {
+  gap: 20px;
+  margin-top: 22px;
+}
+#results .muted-status {
+  grid-column: 1 / -1;
+}

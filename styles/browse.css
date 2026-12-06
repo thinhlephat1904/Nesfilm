@@ -1,0 +1,239 @@
+/* =====================================================================
+   BROWSE — trang Phim lẻ / Phim bộ (browse.html)
+   [1] Khung trang   [2] Nút + bảng lọc (+ lưới phim)   [3] Nút "Xem thêm"
+   ===================================================================== */
+
+/* ---------- [1] Khung trang ---------- */
+/* Nền đen + khoảng đệm lấy từ .movie-sections (movie-rows.css), giống trang chủ.
+   Trang này đứng ngay dưới navbar sticky nên không cần chừa chỗ như hero. */
+.browse-page {
+  min-height: calc(100vh - 126px); /* đủ cao để footer luôn nằm sát đáy, không lộ nền xám */
+}
+.browse-header {
+  margin-bottom: 20px;
+}
+.browse-header .section-title {
+  margin-bottom: 6px;
+  font-size: 34px;
+}
+
+/* ---------- [2] Thanh lọc & sắp xếp ---------- */
+.browse-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+/* Nút "Bộ lọc" + dòng tóm tắt bộ lọc đang bật */
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border: 1px solid #3a3f4b;
+  border-radius: 30px;
+  background: #14161d;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.filter-toggle:hover,
+.filter-toggle.open {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+}
+.filter-count[hidden] {
+  display: none;
+}
+.filter-summary {
+  margin: 0;
+  color: #adb5bd;
+  font-size: 14px;
+}
+
+/* Bảng lọc: mỗi dòng gồm nhãn + các lựa chọn, ngăn cách bằng nét đứt */
+.filter-panel {
+  margin-bottom: 28px;
+  padding: 8px 24px 24px;
+  border: 1px solid #23262f;
+  border-radius: 16px;
+  background: #0d0f15;
+}
+.filter-panel[hidden] {
+  display: none;
+}
+.filter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px dashed #2a2d37;
+}
+.filter-label {
+  flex: 0 0 120px;
+  padding-top: 7px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.filter-options {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+}
+.filter-option {
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #9aa0a6;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.filter-option:hover {
+  color: #fff;
+}
+.filter-option.active {
+  border-color: #4a4f5c;
+  color: var(--accent);
+}
+.filter-year-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid #2f3340;
+  border-radius: 20px;
+  background: #14161d;
+  color: #9aa0a6;
+}
+.filter-year-input input {
+  width: 96px;
+  height: 32px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.filter-year-input input::-webkit-inner-spin-button,
+.filter-year-input input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.filter-year-input:focus-within {
+  border-color: var(--accent);
+}
+.filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 22px;
+}
+.filter-apply,
+.filter-secondary {
+  padding: 11px 24px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.filter-apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(253, 126, 20, 0.35);
+}
+.filter-apply:hover {
+  background: var(--accent-hover);
+}
+.filter-secondary {
+  border: 1px solid #2f3340;
+  background: #14161d;
+  color: #cbd5e1;
+}
+.filter-secondary:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Lưới phim của trang: MỘT section, 3 dòng mỗi lần hiện */
+.browse-grid {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 24px 16px;
+}
+
+/* ---------- [3] Nút "Xem thêm" ---------- */
+.browse-more {
+  display: flex;
+  justify-content: center;
+  padding: 28px 0 20px;
+}
+.browse-more:has(.btn[hidden]) {
+  display: none; /* hết phim để xem thêm thì bỏ luôn khoảng đệm */
+}
+.browse-more .btn[hidden] {
+  display: none;
+}
+.browse-more .btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+#browse-sections > .muted-status {
+  padding: 8px 0;
+}
+
+@media (max-width: 800px) {
+  .browse-header .section-title {
+    font-size: 28px;
+  }
+  .filter-panel {
+    padding: 4px 14px 18px;
+  }
+  .filter-row {
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 0;
+  }
+  .filter-label {
+    flex: none;
+    padding-top: 0;
+  }
+  .filter-option {
+    padding: 5px 10px;
+  }
+  .browse-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .browse-grid {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 18px 12px;
+  }
+}

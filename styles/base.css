@@ -1,0 +1,299 @@
+/* =====================================================================
+   BASE — nền tảng dùng chung cho mọi trang (nạp ngay sau Bootstrap)
+   [1] Biến màu   [2] Reset, body & ẩn thanh kéo   [3] Nút   [4] Tiêu đề mục
+   [5] Thẻ phim & lưới phim   [6] Thông báo   [7] Footer   [8] Màn hình loading
+   ===================================================================== */
+
+/* ---------- [1] Biến màu ---------- */
+:root {
+  --dark: #222;
+  --dark-lighten: #2a2a2a;
+  --dark-darken: #1a1a1a;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --page-bg: rgb(101, 101, 101);
+  --accent: #fd7e14; /* màu cam chủ đạo của mọi nút */
+  --accent-hover: #ec7412;
+  --danger: #dc3545;
+  --navy: 16, 18, 30;
+}
+
+/* ---------- [2] Reset, body & ẩn thanh kéo ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+/* Không hiện thanh kéo ở bất kỳ đâu (trang vẫn cuộn bằng lăn chuột / vuốt / phím) */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--page-bg);
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+}
+.multiline-ellipsis-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- [3] Nút ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 30px;
+  outline: none;
+  background: var(--dark-lighten);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: var(--dark-darken);
+  color: #fff;
+}
+/* Nút cam (hành động chính: Watch Now...) */
+.btn-accent,
+.btn-accent:focus-visible {
+  background: var(--accent);
+  box-shadow: 0 4px 14px rgba(253, 126, 20, 0.35);
+}
+.btn-accent:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 6px 18px rgba(253, 126, 20, 0.5);
+}
+/* Nút xám tối (hành động phụ: View Info, Sửa phim...) */
+.btn-ghost {
+  background: var(--dark-lighten);
+}
+
+/* ---------- [4] Tiêu đề mục (thanh cam bên trái) ---------- */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+.section-title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 4px;
+  height: 30px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* ---------- [5] Thẻ phim & lưới phim ---------- */
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.movie-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #1a1d24;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+.movie-card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin: 10px 2px 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+.movie-card:hover p {
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .movie-card:hover {
+    transform: scale(1.05);
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 17px;
+}
+
+/* Danh sách "Phim tương tự" (info + watch): thẻ ngang gồm poster nhỏ + tên phim */
+#similar .movie-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #1a1d24;
+}
+#similar .movie-card img {
+  flex: 0 0 68px;
+  width: 68px;
+  aspect-ratio: 68 / 92;
+}
+#similar .movie-card p {
+  margin: 0;
+}
+
+/* ---------- [6] Thông báo trạng thái ---------- */
+.muted-status {
+  color: #adb5bd;
+  font-size: 15px;
+}
+
+/* ---------- [7] Footer (markup tạo bởi scripts/layout.js: 4 cột giới thiệu | khám phá | mục phổ biến | theo dõi) ---------- */
+footer {
+  padding: 64px 5vw 56px;
+  border-top: 1px solid #1f232d;
+  background: #000;
+  color: #8b9097;
+  font-size: 14px;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.footer-col h3 {
+  margin: 0 0 24px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.footer-about p {
+  margin: 0 0 18px;
+  line-height: 1.9;
+}
+.footer-readmore {
+  color: var(--accent);
+  transition: opacity 0.2s;
+}
+.footer-readmore:hover {
+  opacity: 0.8;
+}
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-col ul a {
+  color: #c4c8cd;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+.footer-col ul a:hover {
+  color: var(--accent);
+}
+
+/* Mục phổ biến: các ô viền mảnh */
+.footer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-tags a {
+  padding: 5px 10px;
+  border: 1px solid #2c2f36;
+  border-radius: 3px;
+  color: #d5d8dc;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  transition: 0.2s;
+}
+.footer-tags a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Theo dõi: ô vuông viền mảnh */
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+.footer-social {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #2c2f36;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 16px;
+  transition: 0.2s;
+}
+.footer-social:hover {
+  border-color: transparent;
+  transform: translateY(-3px);
+}
+.footer-social-github:hover {
+  background: #30363d;
+}
+.footer-social-facebook:hover {
+  background: #1877f2;
+}
+.footer-social-instagram:hover {
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7);
+}
+
+/* ---------- [8] Màn hình loading (info/watch) ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  transition: opacity 0.3s;
+}
+.backdrop-hidden {
+  opacity: 0;
+  pointer-events: none;
+}

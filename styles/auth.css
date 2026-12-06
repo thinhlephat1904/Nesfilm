@@ -1,0 +1,143 @@
+/* =====================================================================
+   AUTH — trang đăng nhập / đăng ký (login.html, register.html)
+   [1] Nền trang   [2] Hộp form   [3] Ô nhập   [4] Nút (màu cam)
+   [5] Liên kết phụ   [6] Màn hình nhỏ
+   ===================================================================== */
+:root {
+  --accent: #fd7e14; /* cam chủ đạo — cùng màu với các nút ở trang khác */
+  --accent-hover: #ec7412;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- [1] Nền trang ---------- */
+body {
+  position: relative;
+  min-height: 100vh;
+  background-image: url("https://repository-images.githubusercontent.com/299409710/b42f7780-0fe1-11eb-8460-e459acd20fb4");
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.55);
+}
+.main-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ---------- [2] Hộp form ---------- */
+.form-box {
+  width: 100%;
+  max-width: 450px;
+  padding: 40px 68px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.75);
+}
+.form-box h2 {
+  margin-bottom: 28px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* ---------- [3] Ô nhập ---------- */
+.input-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+.input-group input {
+  width: 100%;
+  height: 50px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 4px;
+  outline: none;
+  background: #333;
+  color: #fff;
+  font-size: 16px;
+}
+.input-group input:focus {
+  background: #454545;
+}
+.error-msg {
+  display: block;
+  margin-top: 5px;
+  color: #eb3942;
+  font-size: 13px;
+}
+
+/* ---------- [4] Nút gửi: cam giống các nút khác của trang ---------- */
+.btn-submit {
+  width: 100%;
+  height: 48px;
+  margin: 10px 0 12px;
+  border: none;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-submit:hover,
+.btn-submit:focus-visible {
+  background: var(--accent-hover);
+  outline: none;
+}
+
+/* ---------- [5] Liên kết phụ ---------- */
+.form-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  color: #b3b3b3;
+  font-size: 13px;
+}
+.form-help a {
+  color: #b3b3b3;
+  text-decoration: none;
+}
+.form-switch {
+  margin-top: 20px;
+  color: #737373;
+  font-size: 16px;
+}
+.form-switch a {
+  color: #fff;
+  text-decoration: none;
+}
+.form-switch a:hover {
+  color: var(--accent);
+}
+
+/* ---------- [6] Màn hình nhỏ ---------- */
+@media (max-width: 480px) {
+  .main-container {
+    padding: 12px;
+  }
+  .form-box {
+    padding: 32px 22px;
+  }
+  .form-box h2 {
+    font-size: 28px;
+    margin-bottom: 22px;
+  }
+  .form-switch {
+    font-size: 15px;
+  }
+}
