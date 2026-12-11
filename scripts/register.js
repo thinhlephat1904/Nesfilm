@@ -2,7 +2,7 @@
 // REGISTER — trang đăng ký (lưu tài khoản vào localStorage "users", tự đăng nhập, mở trang hồ sơ)
 //   [1] Phần tử   [2] Quy tắc kiểm tra   [3] Gửi form
 // =====================================================================
-import { getUsers, writeJSON, setCurrentUser, isValidEmail } from "./utils.js";
+import { getUsers, writeJSON, setCurrentUser, isValidEmail, ensureAdminAccount, ROLES } from "./utils.js";
 
 // ---------- [1] Phần tử ----------
 const registerForm = document.getElementById("register-form");
@@ -57,6 +57,7 @@ registerForm.addEventListener("submit", event => {
   errors.verify.textContent = checkVerify(regVerifyPassword.value, password);
   if (Object.values(errors).some(element => element.textContent)) return;
 
+  ensureAdminAccount(); // để không ai đăng ký trùng tài khoản Admin mặc định
   const users = getUsers();
   if (users.some(user => user.username === username || user.email === email)) {
     alert("Username hoặc Email này đã được sử dụng!");
@@ -64,7 +65,8 @@ registerForm.addEventListener("submit", event => {
   }
 
   // Tài khoản được lưu vào localStorage ("users"), rồi tự đăng nhập và mở trang hồ sơ để hoàn thiện
-  const newUser = { username, email, password, displayName: "", createdAt: Date.now() };
+  // Mọi tài khoản đăng ký mới đều là "user" thường; chỉ Admin mới nâng quyền được (admin-users.html)
+  const newUser = { username, email, password, displayName: "", role: ROLES.USER, createdAt: Date.now() };
   try {
     users.push(newUser);
     writeJSON("users", users);

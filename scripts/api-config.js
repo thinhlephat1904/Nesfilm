@@ -17,7 +17,7 @@ export const API_CONFIG = {
   TMDB_BASE_URL: "https://api.themoviedb.org/3",
   TMDB_IMAGE_URL: "https://image.tmdb.org/t/p",
   TMDB_PROXY_URL: "",
-  TMDB_API_KEY: "",
+  TMDB_API_KEY: "9c8f5534d09363c14840ee31d9923777", // key cá nhân: KHÔNG đẩy lên GitHub công khai
   LANGUAGE: "vi-VN",
 };
 

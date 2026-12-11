@@ -1,0 +1,138 @@
+/* =====================================================================
+   ADMIN — trang Quản lý người dùng (admin-users.html)
+   [1] Khung trang   [2] Bảng người dùng   [3] Màn hình nhỏ (bảng xếp thành thẻ)
+   ===================================================================== */
+
+/* ---------- [1] Khung trang (nền đen như trang Tài khoản) ---------- */
+body.page-admin {
+  background: #000;
+}
+.adm-page {
+  min-height: calc(100vh - 104px);
+  padding: 32px 24px 56px;
+}
+.adm-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.adm-heading {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+}
+.adm-sub {
+  max-width: 720px;
+  margin: 8px 0 20px;
+  color: #9aa3b5;
+  font-size: 15px;
+}
+.adm-sub strong {
+  color: var(--accent);
+}
+.adm-stats {
+  margin-bottom: 8px;
+  color: #cbd0d8;
+  font-size: 14px;
+  font-weight: 600;
+}
+.adm-message {
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+.adm-message:empty {
+  display: none;
+}
+.adm-message.is-ok {
+  color: #51cf66;
+}
+.adm-message.is-error {
+  color: #ff6b6b;
+}
+
+/* ---------- [2] Bảng người dùng ---------- */
+.adm-table-wrap {
+  overflow-x: auto;
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+}
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #e2e8f0;
+}
+.adm-table th,
+.adm-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #222;
+  text-align: left;
+  vertical-align: middle;
+}
+.adm-table th {
+  color: #8a8f98;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.adm-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.adm-table td strong,
+.adm-table td small {
+  display: block;
+}
+.adm-table td strong {
+  color: #fff;
+}
+.adm-table td small {
+  color: #9aa0a6;
+}
+.adm-table .role-badge {
+  display: inline-block;
+  margin: 0 12px 0 0;
+}
+.adm-select {
+  padding: 8px 12px;
+  background: #1a1d24;
+  border: 1px solid #3a3f4b;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+.adm-select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* ---------- [3] Màn hình nhỏ: mỗi người dùng là một thẻ ---------- */
+@media (max-width: 640px) {
+  .adm-page {
+    padding: 20px 14px 40px;
+  }
+  .adm-table thead {
+    display: none;
+  }
+  .adm-table,
+  .adm-table tbody,
+  .adm-table tr,
+  .adm-table td {
+    display: block;
+    width: 100%;
+  }
+  .adm-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .adm-table td {
+    padding: 6px 16px;
+    border: 0;
+  }
+  .adm-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: #8a8f98;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}

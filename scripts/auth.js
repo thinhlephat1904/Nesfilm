@@ -1,10 +1,11 @@
 // =====================================================================
 // AUTH — hiển thị trạng thái đăng nhập trên navbar
 //   - Chưa đăng nhập: nút "Sign In"
-//   - Đã đăng nhập : icon người dùng -> menu (Tài khoản, Thêm phim, Đăng xuất)
+//   - Đã đăng nhập : icon người dùng -> menu (Tài khoản, Đăng xuất)
+//   - Admin thấy thêm: Thêm phim, Quản lý người dùng (user thường KHÔNG thấy)
 // Đây là mô phỏng bằng localStorage, KHÔNG phải xác thực thật.
 // =====================================================================
-import { getCurrentUser, clearCurrentUser, displayName } from "./utils.js";
+import { getCurrentUser, clearCurrentUser, displayName, ensureAdminAccount, getRole, ROLES, ROLE_LABEL } from "./utils.js";
 
 const USER_ICON = `
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -63,9 +64,11 @@ function renderLoggedIn(container, user) {
     toggle.innerHTML = USER_ICON; // chuỗi tĩnh, không chứa dữ liệu người dùng
   }
 
+  const role = getRole(user);
   const head = el("div", "user-dropdown-head");
   head.appendChild(el("strong", "", name));
   if (user.email) head.appendChild(el("small", "", user.email));
+  head.appendChild(el("span", `role-badge role-${role}`, ROLE_LABEL[role]));
 
   const logout = el("button", "user-logout");
   logout.type = "button";
@@ -80,14 +83,15 @@ function renderLoggedIn(container, user) {
 
   const dropdown = el("div", "user-dropdown");
   dropdown.setAttribute("role", "menu");
-  dropdown.append(
-    head,
-    el("p", "user-dropdown-label", "Cài đặt"),
-    menuLink("./account.html", "fa-solid fa-user", "Tài khoản"),
-    menuLink("./movie-form.html", "fa-solid fa-film", "Thêm phim"),
-    document.createElement("hr"),
-    logout,
-  );
+  dropdown.append(head, el("p", "user-dropdown-label", "Cài đặt"), menuLink("./account.html", "fa-solid fa-user", "Tài khoản"));
+  if (role === ROLES.ADMIN) {
+    dropdown.append(
+      el("p", "user-dropdown-label", "Quản trị"),
+      menuLink("./movie-form.html", "fa-solid fa-film", "Thêm phim"),
+      menuLink("./admin-users.html", "fa-solid fa-users-gear", "Quản lý người dùng"),
+    );
+  }
+  dropdown.append(document.createElement("hr"), logout);
 
   toggle.addEventListener("click", () => {
     const open = !wrapper.classList.contains("open");
@@ -115,6 +119,7 @@ export function renderAuthUI() {
 }
 
 export function initAuth() {
+  ensureAdminAccount(); // tạo sẵn Admin mặc định nếu hệ thống chưa có Admin nào
   renderAuthUI();
   // account.js phát sự kiện này sau khi đổi tên/email để navbar cập nhật ngay
   window.addEventListener("auth:changed", renderAuthUI);

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý người dùng - NesFilm</title>
+    <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/navbar.css" />
+    <link rel="stylesheet" href="./styles/admin.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+  </head>
+
+  <body class="page-admin" data-requires-auth>
+    <header class="navbar" id="site-navbar"></header>
+
+    <main class="adm-page">
+      <div class="adm-container">
+        <h1 class="adm-heading">Quản lý người dùng</h1>
+        <p class="adm-sub">
+          Chỉ Quản trị viên mới thấy trang này. <strong>Admin</strong> được thêm / sửa phim và phân quyền;
+          <strong>Thành viên</strong> chỉ xem phim, đánh giá và quản lý tài khoản của mình.
+        </p>
+
+        <p id="adm-stats" class="adm-stats"></p>
+        <p id="adm-message" class="adm-message" role="status"></p>
+
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead>
+              <tr>
+                <th>Người dùng</th>
+                <th>Email</th>
+                <th>Ngày tạo</th>
+                <th>Quyền</th>
+              </tr>
+            </thead>
+            <tbody id="adm-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="./scripts/layout.js"></script>
+    <script type="module" src="./scripts/admin-users.js"></script>
+  </body>
+</html>
