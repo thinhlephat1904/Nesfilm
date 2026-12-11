@@ -91,6 +91,52 @@ img {
   background: var(--dark-lighten);
 }
 
+/* Biến thể dùng chung cho các nút mới: nhỏ, viền cam, nút biểu tượng, trạng thái tắt */
+.btn-sm {
+  justify-content: center;
+  padding: 6px 16px;
+  font-size: 13px;
+}
+.btn-outline,
+.btn-outline:focus-visible {
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.btn-outline:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8a8f98;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-icon:hover,
+.btn-icon:focus-visible {
+  background: rgba(220, 53, 69, 0.16);
+  color: #ff6b6b;
+}
+.btn:focus-visible,
+.btn-icon:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* ---------- [4] Tiêu đề mục (thanh cam bên trái) ---------- */
 .section-title {
   display: flex;
@@ -113,6 +159,7 @@ img {
 
 /* ---------- [5] Thẻ phim & lưới phim ---------- */
 .movie-card {
+  position: relative; /* để đặt nhãn điểm sao lên góc poster */
   display: flex;
   flex-direction: column;
   border-radius: 4px;
@@ -149,6 +196,21 @@ img {
   }
 }
 
+/* Nhãn điểm đánh giá ở góc trên-phải poster */
+.card-rating {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffc107;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -171,6 +233,11 @@ img {
 }
 #similar .movie-card p {
   margin: 0;
+}
+#similar .movie-card .card-rating {
+  top: 6px;
+  right: 6px;
+  font-size: 11px;
 }
 
 /* ---------- [6] Thông báo trạng thái ---------- */

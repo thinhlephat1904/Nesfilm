@@ -8,7 +8,7 @@
 //   [6] Hiển thị thẻ phim & thông báo
 // Các bộ phim trong movies.json là DỮ LIỆU GIẢ lập cho mục đích học tập.
 // =====================================================================
-import { readJSON, writeJSON, DEFAULT_IMAGE } from "./utils.js";
+import { readJSON, writeJSON, DEFAULT_IMAGE, isAdmin } from "./utils.js";
 import { isApiEnabled } from "./api-config.js";
 import { fetchHomeSections, fetchMovieDetail, fetchBrowse, searchTmdb, isTmdbId } from "./tmdb-service.js";
 import { getSummary } from "./reviews.js";
@@ -42,6 +42,8 @@ export async function loadLocalMovies() {
 
 // Thêm mới nếu id chưa có, ngược lại thì ghi đè (sửa). Có thể ném lỗi nếu localStorage đầy.
 export function saveMovie(movie) {
+  // Lớp bảo vệ thứ hai (lớp đầu là chặn ở trang movie-form): chỉ Admin được ghi phim
+  if (!isAdmin()) throw new Error("Chỉ Quản trị viên mới được thêm hoặc sửa phim.");
   const list = readCustomMovies();
   const index = list.findIndex(item => String(item.id) === String(movie.id));
   if (index >= 0) list[index] = movie;
@@ -93,7 +95,6 @@ export async function loadHomeSections() {
         ...section,
         movies: applyOverrides(section.movies, local),
       }));
-      sections.push({ key: "local", heading: "Phim trên NesFilm", movies: local });
       return sections;
     } catch (error) {
       console.warn("Không dùng được API, chuyển sang dữ liệu mẫu:", error);
@@ -206,6 +207,13 @@ export const buildWatchUrl = movieId => `./watch.html?id=${encodeURIComponent(mo
 export const buildEditUrl = movieId => `./movie-form.html?id=${encodeURIComponent(movieId)}`;
 
 // ---------- [6] Hiển thị ----------
+// Điểm hiện trên thẻ (thang 5): điểm người xem NesFilm nếu đã có đánh giá, không thì điểm TMDB (thang 10 -> 5)
+export function cardScore(movie) {
+  const { average, count } = getSummary(movie.id);
+  if (count) return average;
+  return movie.rating ? Math.round((movie.rating / 2) * 10) / 10 : 0;
+}
+
 export function createMovieCard(movie) {
   const a = document.createElement("a");
   a.href = movieLink(movie);
@@ -222,6 +230,15 @@ export function createMovieCard(movie) {
   const p = document.createElement("p");
   p.textContent = movie.title;
   a.append(img, p);
+
+  const score = cardScore(movie);
+  if (score) {
+    const badge = document.createElement("span");
+    badge.className = "card-rating";
+    badge.textContent = `★ ${score.toFixed(1)}`;
+    badge.title = "Điểm đánh giá (thang 5)";
+    a.appendChild(badge);
+  }
   return a;
 }
 

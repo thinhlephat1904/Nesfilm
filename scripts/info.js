@@ -13,7 +13,7 @@ import {
   buildWatchUrl,
   buildEditUrl,
 } from "./data-service.js";
-import { isLoggedIn, TYPE_LABEL, castName, castPhoto, formatRuntime, formatDate } from "./utils.js";
+import { isAdmin, TYPE_LABEL, castName, castPhoto, formatRuntime, formatDate } from "./utils.js";
 import { getSummary } from "./reviews.js";
 import { initReviews, starsEl } from "./reviews-ui.js";
 
@@ -69,10 +69,10 @@ function renderDetails(movie) {
   renderFacts(movie);
   renderRatings(movie);
 
-  // Nút "Sửa phim": chỉ hiện khi đã đăng nhập
+  // Nút "Sửa phim": chỉ hiện với Admin
   const editBtn = $("#edit-movie-btn");
   editBtn.href = buildEditUrl(movie.id);
-  editBtn.hidden = !isLoggedIn();
+  editBtn.hidden = !isAdmin();
 
   $("#genres").replaceChildren(...(movie.genres || []).map(genre => el("span", "", genre)));
 }

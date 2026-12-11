@@ -2,7 +2,8 @@
 // TMDB-SERVICE — gọi API TMDB và đổi dữ liệu về đúng "hình dạng" của trang
 //   [1] Gửi request (có cache 10 phút trong sessionStorage)
 //   [2] Chuẩn hóa phim lẻ / phim bộ: id, type, title, release_date, genres, overview,
-//       runtime, country, director, cast (kèm ảnh), seasons, episodes, rating, poster, backdrop
+//       runtime, country, director, cast (kèm ảnh), seasons, episodes, rating, poster, backdrop,
+//       tmdb_reviews (nhận xét của người dùng TMDB, chỉ có ở trang chi tiết)
 //   [3] Thể loại (genre)   [4] Section trang chủ   [5] Chi tiết phim
 //   [6] Danh sách Phim lẻ / Phim bộ   [7] Tìm kiếm
 // Id: phim lẻ "tmdb-550", phim bộ "tmdb-tv-1396".
@@ -12,6 +13,7 @@ import { resolveImages } from "./utils.js";
 
 const CACHE_TTL = 10 * 60 * 1000;
 const MAX_CAST = 12;
+const MAX_TMDB_REVIEWS = 5;
 
 // ---------- [1] Gửi request ----------
 function readCache(key) {
@@ -141,7 +143,7 @@ export async function fetchMovieDetail(id) {
   const { type, number } = parseTmdbId(id);
   const base = type === "series" ? "/tv" : "/movie";
   const [raw, genreMap] = await Promise.all([
-    request(`${base}/${number}`, { append_to_response: "credits,similar" }),
+    request(`${base}/${number}`, { append_to_response: "credits,similar,reviews" }),
     fetchGenres(),
   ]);
 
@@ -164,6 +166,13 @@ export async function fetchMovieDetail(id) {
     name: person.name,
     character: person.character || "",
     photo: imageUrl(person.profile_path, "w185"),
+  }));
+  // Nhận xét của người dùng TMDB (thường là tiếng Anh): lấy tối đa 5 cái, điểm TMDB thang 10 -> đổi sang thang 5
+  movie.tmdb_reviews = (raw.reviews?.results || []).slice(0, MAX_TMDB_REVIEWS).map(review => ({
+    name: review.author_details?.name || review.author || "Người dùng TMDB",
+    rating: review.author_details?.rating ? Math.min(5, Math.max(1, Math.round(review.author_details.rating / 2))) : 0,
+    text: String(review.content || "").replace(/\s+/g, " ").trim().slice(0, 500),
+    createdAt: Date.parse(review.created_at) || 0,
   }));
   const similar = (raw.similar?.results || []).map(item => normalizeMovie(item, genreMap, type));
   return { movie, similar };

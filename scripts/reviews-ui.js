@@ -1,11 +1,19 @@
 // =====================================================================
 // REVIEWS-UI — giao diện Nhận xét & Đánh giá (dùng ở info.html và watch.html)
-//   [1] Tiện ích vẽ sao   [2] Tóm tắt điểm   [3] Form gửi đánh giá
-//   [4] Danh sách nhận xét   [5] Khởi tạo
+//   [1] Tiện ích vẽ sao   [2] Tóm tắt điểm (bấm thanh sao để lọc)   [3] Form gửi đánh giá
+//   [4] Danh sách nhận xét (sắp xếp, lọc, xem thêm, xóa)   [5] Khởi tạo
+// Quyền xóa: chủ nhận xét, hoặc Admin (xóa được mọi nhận xét).
 // Mọi nội dung người dùng nhập đều đưa vào bằng textContent (không chèn HTML).
 // =====================================================================
-import { getCurrentUser, displayName, formatDate } from "./utils.js";
-import { getReviews, getSummary, getUserReview, saveReview, deleteReview, MAX_TEXT } from "./reviews.js";
+import { getCurrentUser, getUsers, displayName, formatDate } from "./utils.js";
+import { getReviews, getSummary, getUserReview, saveReview, deleteReview, deleteReviewById, canDeleteReview, MAX_TEXT } from "./reviews.js";
+
+const PAGE_SIZE = 5; // số nhận xét hiện mỗi lần bấm "Xem thêm"
+const SORTS = {
+  newest: ["Mới nhất", (a, b) => b.createdAt - a.createdAt],
+  high: ["Sao cao nhất", (a, b) => b.rating - a.rating || b.createdAt - a.createdAt],
+  low: ["Sao thấp nhất", (a, b) => a.rating - b.rating || b.createdAt - a.createdAt],
+};
 
 // ---------- [1] Tiện ích ----------
 function el(tag, className, text) {
@@ -29,7 +37,7 @@ export function starsEl(value) {
 }
 
 // ---------- [2] Tóm tắt điểm ----------
-function renderSummary(movieId) {
+function renderSummary(movieId, state, onFilter) {
   const { average, count, counts } = getSummary(movieId);
   const box = el("div", "rv-summary");
 
@@ -38,7 +46,17 @@ function renderSummary(movieId) {
 
   const bars = el("div", "rv-bars");
   for (let star = 5; star >= 1; star--) {
-    const row = el("div", "rv-bar-row");
+    const row = el("button", "rv-bar-row");
+    row.type = "button";
+    row.disabled = !counts[star];
+    row.classList.toggle("active", state.stars === star);
+    row.setAttribute("aria-pressed", String(state.stars === star));
+    row.title = counts[star] ? `Chỉ xem nhận xét ${star} sao` : "";
+    row.addEventListener("click", () => {
+      state.stars = state.stars === star ? 0 : star; // bấm lần nữa để bỏ lọc
+      state.shown = PAGE_SIZE;
+      onFilter();
+    });
     const track = el("div", "rv-bar");
     const fill = el("span");
     fill.style.width = count ? `${(counts[star] / count) * 100}%` : "0%";
@@ -142,35 +160,155 @@ function renderForm(movieId, onChange) {
 }
 
 // ---------- [4] Danh sách nhận xét ----------
-function renderList(movieId) {
-  const reviews = getReviews(movieId);
-  const list = el("div", "rv-list");
-  if (!reviews.length) {
-    list.appendChild(el("p", "muted-status", "Chưa có nhận xét nào. Hãy là người đầu tiên!"));
-    return list;
+// Avatar/tên lấy theo hồ sơ HIỆN TẠI của tài khoản (đổi tên / ảnh thì nhận xét cũ cũng đổi theo)
+function makeAvatar(name, avatarUrl) {
+  const avatar = el("div", "rv-avatar");
+  avatar.setAttribute("aria-hidden", "true");
+  if (typeof avatarUrl === "string" && avatarUrl.startsWith("data:image/")) {
+    const img = el("img");
+    img.src = avatarUrl;
+    img.alt = "";
+    avatar.appendChild(img);
+  } else {
+    avatar.textContent = (name || "?").trim().charAt(0).toUpperCase();
   }
-  reviews.forEach(review => {
-    const item = el("article", "rv-item");
-    const avatar = el("div", "rv-avatar", (review.name || "?").trim().charAt(0).toUpperCase());
-    avatar.setAttribute("aria-hidden", "true");
-    const head = el("div", "rv-head");
-    head.append(el("strong", "", review.name || review.username), starsEl(review.rating), el("time", "", formatDate(new Date(review.createdAt).toISOString().slice(0, 10))));
-    const body = el("div", "rv-body");
-    body.appendChild(head);
-    if (review.text) body.appendChild(el("p", "", review.text));
-    item.append(avatar, body);
-    list.appendChild(item);
+  return avatar;
+}
+
+// Một nhận xét. options: { badge, mine, onDelete }
+function reviewItem(review, { badge = "", mine = false, onDelete = null, account = null } = {}) {
+  const name = account ? displayName(account) : review.name || review.username;
+  const item = el("article", `rv-item${mine ? " rv-mine" : ""}`);
+  const head = el("div", "rv-head");
+  head.append(el("strong", "", name));
+  if (mine) head.appendChild(el("span", "rv-badge rv-badge-mine", "Của bạn"));
+  if (badge) head.appendChild(el("span", "rv-badge", badge));
+  if (review.rating) head.appendChild(starsEl(review.rating));
+  if (review.createdAt) head.appendChild(el("time", "", formatDate(new Date(review.createdAt).toISOString().slice(0, 10))));
+  if (review.editedAt) head.appendChild(el("small", "rv-edited", "(đã chỉnh sửa)"));
+  if (onDelete) {
+    const remove = el("button", "btn-icon rv-delete");
+    remove.type = "button";
+    remove.title = mine ? "Xóa nhận xét của bạn" : "Xóa nhận xét này (Admin)";
+    remove.setAttribute("aria-label", remove.title);
+    remove.innerHTML = '<i class="fa-solid fa-trash" aria-hidden="true"></i>'; // chuỗi tĩnh
+    remove.addEventListener("click", onDelete);
+    head.appendChild(remove);
+  }
+  const body = el("div", "rv-body");
+  body.appendChild(head);
+  if (review.text) body.appendChild(el("p", "", review.text));
+  item.append(makeAvatar(name, account?.avatar), body);
+  return item;
+}
+
+// Nhận xét của người dùng TMDB (chỉ có khi phim lấy từ API / nhập từ TMDB): hiển thị riêng, không tính vào điểm NesFilm
+function renderTmdbReviews(movie) {
+  const reviews = (movie.tmdb_reviews || []).filter(review => review.text);
+  if (!reviews.length) return null;
+  const box = el("div", "rv-list rv-tmdb");
+  box.appendChild(el("h3", "rv-subtitle", "Nhận xét từ TMDB"));
+  reviews.forEach(review => box.appendChild(reviewItem(review, "TMDB")));
+  return box;
+}
+
+// Thanh công cụ: sắp xếp + (nếu đang lọc) nút bỏ lọc
+function renderToolbar(state, total, onChange) {
+  const bar = el("div", "rv-toolbar");
+  bar.appendChild(el("span", "rv-total", state.stars ? `${total} nhận xét ${state.stars} sao` : `${total} nhận xét`));
+  if (state.stars) {
+    const clear = el("button", "btn btn-sm btn-outline rv-chip", `Bỏ lọc ${state.stars} sao ✕`);
+    clear.type = "button";
+    clear.addEventListener("click", () => {
+      state.stars = 0;
+      state.shown = PAGE_SIZE;
+      onChange();
+    });
+    bar.appendChild(clear);
+  }
+  const select = el("select", "rv-sort");
+  select.setAttribute("aria-label", "Sắp xếp nhận xét");
+  Object.entries(SORTS).forEach(([key, [label]]) => {
+    const option = el("option", "", label);
+    option.value = key;
+    option.selected = key === state.sort;
+    select.appendChild(option);
   });
-  return list;
+  select.addEventListener("change", () => {
+    state.sort = select.value;
+    state.shown = PAGE_SIZE;
+    onChange();
+  });
+  bar.appendChild(select);
+  return bar;
+}
+
+// Trả về mảng node: thanh công cụ, danh sách, nút "Xem thêm"
+function renderList(movieId, state, onView, onDataChange) {
+  const all = getReviews(movieId);
+  if (!all.length) return [el("p", "muted-status", "Chưa có nhận xét nào. Hãy là người đầu tiên!")];
+
+  const me = getCurrentUser();
+  const accounts = new Map(getUsers().map(user => [user.username, user]));
+  const filtered = all.filter(review => !state.stars || review.rating === state.stars).sort(SORTS[state.sort][1]);
+  // Nhận xét của chính mình luôn ghim lên đầu
+  const mineFirst = [...filtered.filter(r => me && r.username === me.username), ...filtered.filter(r => !(me && r.username === me.username))];
+
+  const list = el("div", "rv-list");
+  if (!mineFirst.length) list.appendChild(el("p", "muted-status", "Không có nhận xét nào ở mức sao này."));
+  mineFirst.slice(0, state.shown).forEach(review => {
+    const mine = Boolean(me) && review.username === me.username;
+    const onDelete = canDeleteReview(review, me)
+      ? () => {
+          const message = mine ? "Xóa đánh giá của bạn cho phim này?" : `Xóa nhận xét của “${review.name || review.username}”?`;
+          if (!confirm(message)) return;
+          try {
+            deleteReviewById(movieId, review.id);
+            onDataChange();
+          } catch (error) {
+            alert(error.message || "Không xóa được nhận xét.");
+          }
+        }
+      : null;
+    list.appendChild(reviewItem(review, { mine, onDelete, account: accounts.get(review.username) }));
+  });
+
+  const nodes = [renderToolbar(state, filtered.length, onView), list];
+  const remaining = mineFirst.length - state.shown;
+  if (remaining > 0) {
+    const more = el("button", "btn btn-ghost rv-more", `Xem thêm (${remaining})`);
+    more.type = "button";
+    more.addEventListener("click", () => {
+      state.shown += PAGE_SIZE;
+      onView();
+    });
+    nodes.push(more);
+  }
+  return nodes;
 }
 
 // ---------- [5] Khởi tạo ----------
 export function initReviews(container, movie) {
   if (!container) return;
-  const draw = () => {
-    const title = el("h2", "section-title", "Đánh giá & nhận xét");
-    container.replaceChildren(title, renderSummary(movie.id), renderForm(movie.id, draw), renderList(movie.id));
+  const state = { sort: "newest", stars: 0, shown: PAGE_SIZE };
+  const summaryBox = el("div");
+  const formBox = el("div");
+  const listBox = el("div", "rv-listbox");
+
+  // Chỉ vẽ lại điểm + danh sách (đổi lọc / sắp xếp / xem thêm) — KHÔNG đụng form để không mất chữ đang gõ
+  function drawView() {
+    summaryBox.replaceChildren(renderSummary(movie.id, state, drawView));
+    listBox.replaceChildren(...renderList(movie.id, state, drawView, drawAll));
+  }
+  // Vẽ lại tất cả (sau khi gửi / sửa / xóa đánh giá)
+  function drawAll() {
+    formBox.replaceChildren(renderForm(movie.id, drawAll));
+    drawView();
     window.dispatchEvent(new CustomEvent("reviews:changed", { detail: { movieId: movie.id } })); // để trang cập nhật điểm trung bình
-  };
-  draw();
+  }
+
+  container.replaceChildren(el("h2", "section-title", "Đánh giá & nhận xét"), summaryBox, formBox, listBox);
+  drawAll();
+  const fromTmdb = renderTmdbReviews(movie);
+  if (fromTmdb) container.appendChild(fromTmdb);
 }

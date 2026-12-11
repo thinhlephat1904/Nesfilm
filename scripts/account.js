@@ -6,7 +6,7 @@
 //   [1] Tiện ích   [2] Khởi tạo   [3] Ảnh đại diện (ảnh có sẵn / tải lên)
 //   [4] Cập nhật thông tin (email, tên hiển thị, giới tính)   [5] Đổi mật khẩu   [6] Thoát
 // =====================================================================
-import { getUsers, getCurrentUser, updateCurrentUser, clearCurrentUser, writeJSON, isValidEmail, displayName } from "./utils.js";
+import { getUsers, getCurrentUser, updateCurrentUser, clearCurrentUser, writeJSON, isValidEmail, displayName, getRole, ROLE_LABEL } from "./utils.js";
 
 // ---------- [1] Tiện ích ----------
 const $ = selector => document.querySelector(selector);
@@ -111,6 +111,9 @@ function init() {
   function fillSidebar() {
     $("#side-name").textContent = displayName(currentUser);
     $("#side-email").textContent = currentUser.email || "";
+    const role = getRole(currentUser);
+    $("#side-role").textContent = ROLE_LABEL[role];
+    $("#side-role").className = `role-badge role-${role}`;
     paintAvatar($("#side-avatar-img"), $("#side-avatar-initial"), currentUser.avatar, letterOf(currentUser.displayName));
   }
 

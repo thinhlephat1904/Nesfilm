@@ -19,6 +19,14 @@
       {
         "name": "Mai",
         "character": "Mai – nhà thiên văn"
+      },
+      {
+        "name": "Trần Hoàng Nam",
+        "character": "Giáo sư Hà"
+      },
+      {
+        "name": "Ngô Thùy Anh",
+        "character": "Trưởng trạm quan sát"
       }
     ],
     "poster": "./assets/posters/movie-101.svg",
@@ -45,6 +53,18 @@
       {
         "name": "An",
         "character": "An – chuyên gia mật mã"
+      },
+      {
+        "name": "Phạm Đức Huy",
+        "character": "Thanh tra Võ"
+      },
+      {
+        "name": "Lê Khánh Vân",
+        "character": "Chủ quán cà phê"
+      },
+      {
+        "name": "Đỗ Gia Bảo",
+        "character": "Hacker bí ẩn"
       }
     ],
     "poster": "./assets/posters/movie-102.svg",
@@ -71,6 +91,18 @@
       {
         "name": "Hiếu",
         "character": "Hiếu – hoa tiêu"
+      },
+      {
+        "name": "Nguyễn Minh Châu",
+        "character": "Chi – người giải đố"
+      },
+      {
+        "name": "Vũ Tuấn Kiệt",
+        "character": "Ông chủ tiệm game"
+      },
+      {
+        "name": "Hoàng Thảo Nhi",
+        "character": "Nhân vật 8-bit"
       }
     ],
     "poster": "./assets/posters/movie-103.svg",
@@ -97,6 +129,18 @@
       {
         "name": "Vy",
         "character": "Vy – phi công"
+      },
+      {
+        "name": "Bùi Quang Dũng",
+        "character": "Thầy hiệu trưởng"
+      },
+      {
+        "name": "Đinh Ngọc Hân",
+        "character": "Cô quản thư"
+      },
+      {
+        "name": "Lương Thế Vinh",
+        "character": "Người giữ đồng hồ"
       }
     ],
     "poster": "./assets/posters/movie-104.svg",
@@ -123,6 +167,18 @@
       {
         "name": "Trang",
         "character": "Trang – nhà hải dương học"
+      },
+      {
+        "name": "Phan Văn Tiến",
+        "character": "Thuyền trưởng Sáu"
+      },
+      {
+        "name": "Mạc Thu Hà",
+        "character": "Kỹ sư sonar"
+      },
+      {
+        "name": "Cao Minh Đạt",
+        "character": "Phóng viên khoa học"
       }
     ],
     "poster": "./assets/posters/movie-105.svg",
@@ -144,11 +200,23 @@
     "cast": [
       {
         "name": "Quân",
-        "character": "Quân – thủ thư"
+        "character": "Quân – thủ thư trẻ"
       },
       {
         "name": "Lam",
-        "character": "Lam – học sinh"
+        "character": "Lam – nhà sử học"
+      },
+      {
+        "name": "Tạ Hồng Phúc",
+        "character": "Ông quản lý thư viện"
+      },
+      {
+        "name": "Dương Bích Ngọc",
+        "character": "Cô sinh viên bí ẩn"
+      },
+      {
+        "name": "Kiều Anh Tú",
+        "character": "Người sưu tầm sách cổ"
       }
     ],
     "poster": "./assets/posters/movie-106.svg",
@@ -170,11 +238,23 @@
     "cast": [
       {
         "name": "Tí",
-        "character": "Tí Hon – robot nhỏ"
+        "character": "Tí – chủ nhân robot"
       },
       {
         "name": "Bin",
-        "character": "Bin – cậu bé"
+        "character": "Bin – robot tí hon"
+      },
+      {
+        "name": "Hà Thanh Mai",
+        "character": "Mẹ của Tí"
+      },
+      {
+        "name": "Võ Nhật Minh",
+        "character": "Giáo sư chế tạo"
+      },
+      {
+        "name": "Lý Bảo Châu",
+        "character": "Cô bạn hàng xóm"
       }
     ],
     "poster": "./assets/posters/movie-107.svg",
@@ -200,7 +280,19 @@
       },
       {
         "name": "Sơn",
-        "character": "Sơn – nhà phát minh"
+        "character": "Sơn – kỹ sư ánh sáng"
+      },
+      {
+        "name": "Trịnh Thái Học",
+        "character": "Bác bảo vệ khu vườn"
+      },
+      {
+        "name": "Âu Mỹ Linh",
+        "character": "Nhà thiết kế cảnh quan"
+      },
+      {
+        "name": "Chu Đăng Khoa",
+        "character": "Cậu bé mê đom đóm"
       }
     ],
     "poster": "./assets/posters/movie-108.svg",
@@ -233,11 +325,19 @@
       },
       {
         "name": "Đạt",
-        "character": "Đạt – hacker"
+        "character": "Đạt – lập trình viên backend"
       },
       {
         "name": "Mai",
-        "character": "Mai – giảng viên"
+        "character": "Mai – nhà thiết kế"
+      },
+      {
+        "name": "Hồ Quốc Bảo",
+        "character": "Anh mentor"
+      },
+      {
+        "name": "Thái Bích Hạnh",
+        "character": "Chị tester"
       }
     ],
     "poster": "./assets/posters/series-201.svg",
@@ -262,11 +362,23 @@
     "cast": [
       {
         "name": "Quân",
-        "character": "Quân – thủ thư"
+        "character": "Quân – thám tử thư viện"
       },
       {
         "name": "Hạ",
-        "character": "Hạ – nhà báo"
+        "character": "Hạ – trợ lý"
+      },
+      {
+        "name": "Tống Văn Lộc",
+        "character": "Thanh tra Lộc"
+      },
+      {
+        "name": "Lâm Ngọc Diệp",
+        "character": "Cô quản thư"
+      },
+      {
+        "name": "Mạnh Cường",
+        "character": "Kẻ trộm sách"
       }
     ],
     "poster": "./assets/posters/series-202.svg",
@@ -291,7 +403,19 @@
     "cast": [
       {
         "name": "Hải",
-        "character": "Người dẫn chuyện"
+        "character": "Hải – nhà sinh thái học"
+      },
+      {
+        "name": "Trần Thu Thủy",
+        "character": "Thủy – nhà báo môi trường"
+      },
+      {
+        "name": "Nguyễn Anh Khôi",
+        "character": "Khôi – phi công drone"
+      },
+      {
+        "name": "Lâm Bảo Trân",
+        "character": "Bà cụ giữ rừng"
       }
     ],
     "poster": "./assets/posters/series-203.svg",
@@ -316,11 +440,23 @@
     "cast": [
       {
         "name": "Tí",
-        "character": "Tí Hon – robot"
+        "character": "Tí – học sinh lớp robot"
       },
       {
         "name": "Bin",
-        "character": "Bin – học sinh"
+        "character": "Bin – robot trợ giảng"
+      },
+      {
+        "name": "Đoàn Thanh Hương",
+        "character": "Cô giáo chủ nhiệm"
+      },
+      {
+        "name": "Phùng Gia Hưng",
+        "character": "Thầy dạy lập trình"
+      },
+      {
+        "name": "Văn Khánh Linh",
+        "character": "Lớp trưởng"
       }
     ],
     "poster": "./assets/posters/series-204.svg",
@@ -345,15 +481,23 @@
     "cast": [
       {
         "name": "Khoa",
-        "character": "Khoa – nhà vật lý"
+        "character": "Khoa – nhà du hành"
       },
       {
         "name": "Vy",
-        "character": "Vy – phi công"
+        "character": "Vy – kỹ sư thời gian"
       },
       {
         "name": "Sơn",
-        "character": "Sơn – ông già bí ẩn"
+        "character": "Sơn – người canh gác"
+      },
+      {
+        "name": "Mai Phương Thảo",
+        "character": "Chỉ huy trạm"
+      },
+      {
+        "name": "Quách Tuấn Anh",
+        "character": "Nhà khoa học bí ẩn"
       }
     ],
     "poster": "./assets/posters/series-205.svg",

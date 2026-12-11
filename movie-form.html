@@ -35,6 +35,25 @@
           <form id="movie-form" novalidate>
             <p id="form-message" class="mf-message" role="alert"></p>
 
+            <!-- Nhập nhanh từ TMDB: tự điền poster, ảnh bìa, diễn viên (kèm ảnh), đạo diễn, mô tả... -->
+            <section class="mf-card" id="tmdb-import">
+              <h2 class="mf-card-title">
+                <i class="fa-solid fa-cloud-arrow-down"></i> Nhập nhanh từ TMDB
+              </h2>
+              <p id="tmdb-offline" class="mf-tmdb-note" hidden>
+                Chưa bật API TMDB nên chưa dùng được ô này. Dán API key vào
+                <code>scripts/api-config.js</code> (xem hướng dẫn trong file đó) hoặc nhập tay các ô bên dưới.
+              </p>
+              <div id="tmdb-tools">
+                <div class="mf-tmdb-search">
+                  <input id="tmdb-query" type="search" placeholder="Gõ tên phim, ví dụ: Parasite" autocomplete="off" />
+                  <button type="button" id="tmdb-search-btn" class="btn btn-accent"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Tìm</button>
+                </div>
+                <p id="tmdb-status" class="mf-tmdb-note" role="status"></p>
+                <div id="tmdb-results" class="mf-tmdb-results"></div>
+              </div>
+            </section>
+
             <section class="mf-card">
               <h2 class="mf-card-title">
                 <i class="fa-solid fa-circle-info"></i> Thông tin phim

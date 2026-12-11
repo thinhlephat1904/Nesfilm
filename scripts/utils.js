@@ -2,7 +2,7 @@
 // UTILS — hàm tiện ích dùng chung cho mọi trang
 //   [1] Ảnh mặc định & chọn ảnh (1 ảnh dùng cho cả poster và backdrop)
 //   [2] Đọc / ghi localStorage
-//   [3] Tài khoản người dùng (users, currentUser)
+//   [3] Tài khoản người dùng (users, currentUser) + PHÂN QUYỀN (admin / user)
 //   [4] Kiểm tra dữ liệu & debounce
 // =====================================================================
 
@@ -74,6 +74,40 @@ export function clearCurrentUser() {
   sessionStorage.removeItem("currentUser");
   localStorage.removeItem("currentUser");
 }
+
+// ---------- [3b] Phân quyền: Admin & User ----------
+// Mỗi tài khoản có trường role: "admin" | "user" (tài khoản cũ chưa có role -> "user").
+// Chỉ ADMIN được thêm / sửa phim và quản lý quyền của người dùng khác.
+// LƯU Ý: đây là mô phỏng bằng localStorage để học tập — ai mở DevTools cũng sửa được,
+// muốn bảo mật thật thì phải kiểm tra quyền ở phía server.
+export const ROLES = { ADMIN: "admin", USER: "user" };
+export const ROLE_LABEL = { admin: "Quản trị viên", user: "Thành viên" };
+
+// Tài khoản Admin mặc định (tự tạo lần đầu nếu hệ thống chưa có Admin nào). Hãy đổi mật khẩu sau khi đăng nhập!
+export const DEFAULT_ADMIN = {
+  username: "admin",
+  email: "admin@nesfilm.vn",
+  password: "Admin@123",
+  displayName: "Quản trị viên",
+};
+
+export function ensureAdminAccount() {
+  const users = getUsers();
+  if (users.some(user => user.role === ROLES.ADMIN)) return;
+  const taken = users.some(user => user.username === DEFAULT_ADMIN.username || user.email === DEFAULT_ADMIN.email);
+  if (taken) return;
+  try {
+    writeJSON("users", [...users, { ...DEFAULT_ADMIN, role: ROLES.ADMIN, createdAt: Date.now() }]);
+  } catch {} // localStorage đầy/bị chặn thì bỏ qua
+}
+
+// Quyền được đọc lại từ danh sách "users" (không tin bản sao trong phiên đăng nhập)
+export function getRole(user = getCurrentUser()) {
+  if (!user) return null;
+  const stored = getUsers().find(item => item.username === user.username);
+  return stored?.role === ROLES.ADMIN ? ROLES.ADMIN : ROLES.USER;
+}
+export const isAdmin = () => getRole() === ROLES.ADMIN;
 
 // Tên hiển thị: ưu tiên "Họ tên" trong hồ sơ, không có thì dùng username
 export const displayName = user => user?.displayName?.trim() || user?.username || "User";
