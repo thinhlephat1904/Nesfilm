@@ -10,6 +10,7 @@
 // =====================================================================
 import { API_CONFIG, getApiKey } from "./api-config.js";
 import { resolveImages } from "./utils.js";
+import { GENRE_TMDB, COUNTRY_CODE } from "./filters.js";
 
 const CACHE_TTL = 10 * 60 * 1000;
 const MAX_CAST = 12;
@@ -185,9 +186,43 @@ const SORT_PARAMS = {
   rating: { sort_by: "vote_average.desc", "vote_count.gte": "300" },
 };
 
-export async function fetchBrowse(type, sort = "popular", page = 1) {
+// Id từ khóa của TMDB (vd "sport"), tìm lúc chạy rồi cache cùng request
+async function keywordId(term) {
+  const data = await request("/search/keyword", { query: term });
+  return data.results?.[0]?.id ?? null;
+}
+
+// Đổi bộ lọc của web (genre / country / year, theo danh sách ở filters.js) thành tham số discover của TMDB.
+// Trả về null nếu TMDB không có điều kiện tương ứng (thể loại lạ, hoặc thể loại không có cho loại phim này).
+async function filterParams(isSeries, { genre = "", country = "", year = "" } = {}) {
+  const params = {};
+  if (genre) {
+    const rule = GENRE_TMDB[genre]?.[isSeries ? "tv" : "movie"];
+    if (!rule) return null;
+    if (rule.startsWith("kw:")) {
+      const id = await keywordId(rule.slice(3));
+      if (!id) return null;
+      params.with_keywords = String(id);
+    } else {
+      params.with_genres = rule;
+    }
+  }
+  if (country) {
+    const code = COUNTRY_CODE[country];
+    if (!code) return null;
+    params.with_origin_country = code;
+  }
+  if (year) params[isSeries ? "first_air_date_year" : "primary_release_year"] = String(year);
+  return params;
+}
+
+export async function fetchBrowse(type, sort = "popular", page = 1, filters = {}) {
   const isSeries = type === "series";
-  const params = { ...(SORT_PARAMS[sort] || SORT_PARAMS.popular), page: String(page) };
+  const extra = await filterParams(isSeries, filters);
+  if (!extra) return { movies: [], hasMore: false };
+  const params = { ...(SORT_PARAMS[sort] || SORT_PARAMS.popular), ...extra, page: String(page) };
+  // Có lọc thì danh sách nhỏ hơn: hạ ngưỡng số lượt bình chọn để vẫn còn phim
+  if (Object.keys(extra).length && params["vote_count.gte"]) params["vote_count.gte"] = "30";
   if (sort === "newest") {
     const dateField = isSeries ? "first_air_date" : "primary_release_date";
     params.sort_by = `${dateField}.desc`;

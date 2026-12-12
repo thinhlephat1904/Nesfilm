@@ -4,9 +4,9 @@
 //   [1] Trạng thái   [2] Bảng lọc (nút "Bộ lọc")   [3] Hiển thị (MỘT section dạng lưới, mỗi lần hiện 3 dòng)
 //   [4] Tải dữ liệu   [5] Khởi chạy
 // =====================================================================
-import { loadBrowse, createMovieCard, BROWSE_SORTS } from "./data-service.js";
+import { loadBrowseMixed, createMovieCard, BROWSE_SORTS } from "./data-service.js";
 import { TYPE_LABEL } from "./utils.js";
-import { GENRE_LIST, COUNTRY_LIST, matchGenre, matchCountry, matchYear } from "./filters.js";
+import { GENRE_LIST, COUNTRY_LIST } from "./filters.js";
 
 const $ = selector => document.querySelector(selector);
 
@@ -105,13 +105,9 @@ function yearOptions() {
   return [["", "Tất cả"], ...Array.from({ length: YEAR_COUNT }, (_, i) => [String(now - i), String(now - i)])];
 }
 
-// Thể loại trong bảng: danh sách của menu + thể loại lạ có trong dữ liệu đã tải
-function genreOptions() {
-  const extra = [...new Set(state.movies.flatMap(movie => movie.genres || []))].filter(
-    name => !GENRE_LIST.some(item => matchGenre({ genres: [name] }, item)),
-  );
-  return [["", "Tất cả"], ...[...GENRE_LIST, ...extra].map(name => [name, name])];
-}
+// Thể loại / quốc gia trong bảng lọc = ĐÚNG danh sách của menu navbar (cùng nằm ở filters.js)
+const genreOptions = () => [["", "Tất cả"], ...GENRE_LIST.map(name => [name, name])];
+const countryOptions = () => [["", "Tất cả"], ...COUNTRY_LIST.map(name => [name, name])];
 
 function createActions() {
   const actions = document.createElement("div");
@@ -134,7 +130,7 @@ function renderPanel() {
   const rows = [
     createRow("Loại phim", "type", TYPE_OPTIONS),
     createRow("Thể loại", "genre", genreOptions()),
-    createRow("Quốc gia", "country", [["", "Tất cả"], ...COUNTRY_LIST.map(name => [name, name])]),
+    createRow("Quốc gia", "country", countryOptions()),
     createRow("Năm sản xuất", "year", yearOptions(), createYearInput()),
     createRow("Sắp xếp", "sort", BROWSE_SORTS),
   ];
@@ -182,13 +178,10 @@ function syncHeader() {
 }
 
 function applyFilters() {
-  const reload = draft.type !== filters.type || draft.sort !== filters.sort;
   Object.assign(filters, draft);
   setPanelOpen(false);
   syncHeader();
-  state.rows = ROWS_PER_STEP;
-  if (reload) load(true);
-  else renderGrid();
+  load(true); // thể loại / quốc gia / năm cũng do TMDB lọc nên đổi bộ lọc nào cũng tải lại
 }
 
 // ---------- [3] Hiển thị ----------
@@ -206,19 +199,10 @@ function gridColumns() {
   return columns || 6;
 }
 
-function filteredMovies() {
-  return state.movies.filter(
-    movie =>
-      (!filters.genre || matchGenre(movie, filters.genre)) &&
-      (!filters.country || matchCountry(movie, filters.country)) &&
-      (!filters.year || matchYear(movie, filters.year)),
-  );
-}
-
 function renderGrid() {
-  const movies = filteredMovies();
+  const movies = state.movies; // đã được lọc khi tải (data-service)
   if (!movies.length) {
-    status(state.movies.length ? "Không có phim nào khớp bộ lọc." : "Chưa có phim nào.");
+    status("Không có phim nào khớp bộ lọc.");
     moreButton.hidden = !state.hasMore;
     return;
   }
@@ -233,20 +217,9 @@ function renderGrid() {
 }
 
 // ---------- [4] Tải dữ liệu ----------
-// "Tất cả": lấy cả phim lẻ và phim bộ rồi xen kẽ nhau
-async function fetchPage() {
-  if (filters.type !== "all") return loadBrowse(filters.type, filters.sort, state.page);
-  const [a, b] = await Promise.all([
-    loadBrowse("movie", filters.sort, state.page),
-    loadBrowse("series", filters.sort, state.page),
-  ]);
-  const movies = [];
-  for (let i = 0; i < Math.max(a.movies.length, b.movies.length); i++) {
-    if (a.movies[i]) movies.push(a.movies[i]);
-    if (b.movies[i]) movies.push(b.movies[i]);
-  }
-  return { movies, hasMore: a.hasMore || b.hasMore };
-}
+// "Tất cả": lấy cả phim lẻ và phim bộ rồi xen kẽ nhau (data-service lo)
+const fetchPage = () =>
+  loadBrowseMixed(filters.type, filters.sort, state.page, { genre: filters.genre, country: filters.country, year: filters.year });
 
 async function load(reset) {
   moreButton.disabled = true;
@@ -262,9 +235,8 @@ async function load(reset) {
     state.movies.push(...movies.filter(movie => !known.has(String(movie.id))));
     state.hasMore = hasMore;
     renderGrid();
-    if (!panel.hidden) renderPanel(); // thể loại mới tải xong thì bảng lọc cập nhật theo
   } catch (error) {
-    status(`Không tải được danh sách phim: ${error.message}. Hãy mở bằng Live Server.`);
+    status(`Không tải được danh sách phim: ${error.message}. Kiểm tra mạng / API key TMDB (một số nhà mạng chặn api.themoviedb.org).`);
   } finally {
     moreButton.disabled = false;
   }
@@ -280,7 +252,7 @@ document.addEventListener("keydown", event => {
 moreButton.addEventListener("click", () => {
   state.rows += ROWS_PER_STEP;
   const shown = gridColumns() * state.rows;
-  if (shown >= filteredMovies().length && state.hasMore) {
+  if (shown >= state.movies.length && state.hasMore) {
     state.page += 1;
     load(false);
   } else {

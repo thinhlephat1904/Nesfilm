@@ -89,7 +89,7 @@ async function renderSimilar(movie) {
 async function main() {
   const title = $("#movie-title");
   try {
-    const movieId = new URLSearchParams(location.search).get("id"); // watch.html?id=101
+    const movieId = new URLSearchParams(location.search).get("id"); // watch.html?id=tmdb-123
     const movie = await loadMovieById(movieId);
     if (!movie) {
       title.textContent = "Không tìm thấy phim. Hãy kiểm tra id trên URL.";

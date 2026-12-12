@@ -1,120 +1,18 @@
 // =====================================================================
-// CHATBOT — trợ lý gợi ý phim nổi ở góc phải dưới (nạp từ layout.js nên trang nào có navbar cũng có)
-// Bot chạy hoàn toàn trên trình duyệt (không cần API key): đọc câu hỏi, tìm trong danh sách phim.
-//   [1] Từ khóa nhận diện   [2] Hiểu câu hỏi   [3] Trả lời   [4] Giao diện   [5] Khởi chạy
+// CHATBOT — giao diện trợ lý gợi ý phim nổi ở góc phải dưới (nạp từ layout.js nên trang nào có navbar cũng có)
+// Phần "bộ não" nằm ở chat-engine.js (bot luật + AI Claude), cách hiểu câu hỏi ở chat-search.js.
+//   [1] Cấu hình   [2] Giao diện   [3] Khởi chạy
 // Mọi chữ hiển thị đều qua textContent nên không chèn HTML từ người dùng.
 // =====================================================================
-import { loadAllMovies, searchAll, normalizeText, movieLink } from "./data-service.js";
-import { GENRE_LIST, COUNTRY_LIST, filterUrl, matchGenre, matchCountry, matchYear } from "./filters.js";
+import { movieLink } from "./data-service.js";
 import { TYPE_LABEL, DEFAULT_IMAGE } from "./utils.js";
+import { reply } from "./chat-engine.js";
 
-// ---------- [1] Từ khóa nhận diện ----------
+// ---------- [1] Cấu hình ----------
 const MAX_CARDS = 5;
 const SUGGESTIONS = ["Phim mới nhất", "Gợi ý ngẫu nhiên", "Phim hành động", "Phim Hàn Quốc", "Phim bộ hay"];
 
-// pattern: các cụm cách nhau bằng "|", khớp khi xuất hiện nguyên từ trong câu đã bỏ dấu
-const has = (text, pattern) => new RegExp(`(^| )(${pattern})( |$)`).test(text);
-
-// ---------- [2] Hiểu câu hỏi ----------
-// Trả về các bộ lọc tìm thấy trong câu: loại phim, thể loại, quốc gia, năm, cách sắp xếp
-function parse(rawText) {
-  const text = normalizeText(rawText);
-  const query = { genre: "", country: "", year: "", type: "", sort: "" };
-
-  query.genre = GENRE_LIST.find(name => has(text, normalizeText(name))) || "";
-  // Tên nước ngắn (Ý, Úc, Anh, Nga) dễ trùng từ thường ("gợi ý", "anh ơi") nên cần có chữ "phim/nước" đứng trước
-  query.country =
-    COUNTRY_LIST.find(name => {
-      const word = normalizeText(name);
-      return has(text, word.length <= 3 ? `(phim|nuoc|tu|cua) ${word}` : word);
-    }) || "";
-  if (!query.country && has(text, "my")) query.country = "Âu Mỹ";
-  query.year = (text.match(/\b(19|20)\d{2}\b/) || [""])[0];
-  if (has(text, "phim bo|bo phim|bo|series")) query.type = "series";
-  else if (has(text, "phim le|phim chieu rap")) query.type = "movie";
-  if (has(text, "moi nhat|moi ra|moi chieu|moi")) query.sort = "newest";
-  else if (has(text, "hay nhat|hay|top|danh gia cao|diem cao|xem nhieu|pho bien")) query.sort = "rating";
-
-  return { text, query, random: has(text, "ngau nhien|bat ky|xem gi|goi y|de xuat") };
-}
-
-const hasFilter = query => Boolean(query.genre || query.country || query.year || query.type || query.sort);
-
-// ---------- [3] Trả lời ----------
-const FAQ = [
-  [/(dang nhap|login)/, "Bạn bấm nút **Sign In** ở góc phải trên cùng để đăng nhập. Chưa có tài khoản thì chọn đăng ký trong trang đăng nhập nhé."],
-  [/(dang ky|tao tai khoan|register)/, "Bạn vào trang Sign In rồi chọn đăng ký, điền email, tên đăng nhập và mật khẩu (8–20 ký tự) là xong."],
-  [/(tai khoan|doi mat khau|avatar|anh dai dien)/, "Sau khi đăng nhập, bấm biểu tượng người dùng trên navbar → **Tài khoản** để đổi tên, giới tính, ảnh đại diện hoặc mật khẩu."],
-  [/(them phim|dang phim|upload)/, "Đăng nhập rồi bấm biểu tượng người dùng → **Thêm phim** để đăng phim mới."],
-  [/(lien he|hotline|email)/, "Thông tin liên hệ nằm ở chân trang (Contact) ngay dưới cùng của web."],
-  [/(cam on|thanks|thank)/, "Không có gì ạ! Cần gợi ý phim nữa cứ nhắn mình nhé 🎬"],
-];
-
-function sortMovies(list, sort) {
-  const copy = [...list];
-  if (sort === "newest") copy.sort((a, b) => String(b.release_date).localeCompare(String(a.release_date)));
-  if (sort === "rating") copy.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-  return copy;
-}
-
-function describe(query) {
-  const parts = [query.type ? TYPE_LABEL[query.type].toLowerCase() : "phim", query.genre, query.country, query.year];
-  return parts.filter(Boolean).join(" ");
-}
-
-// Trả về { text, movies, link } cho một câu hỏi
-async function reply(rawText) {
-  const { text, query, random } = parse(rawText);
-
-  if (has(text, "xin chao|chao|hello|hi|alo|hey")) {
-    return { text: "Chào bạn! Mình là trợ lý NesFilm. Bạn muốn xem thể loại gì, phim nước nào, hay muốn mình gợi ý ngẫu nhiên?" };
-  }
-  if (has(text, "giup|help|lam duoc gi|huong dan")) {
-    return {
-      text: "Mình có thể gợi ý phim theo thể loại, quốc gia, năm, phim lẻ / phim bộ, tìm phim theo tên, hoặc chọn ngẫu nhiên. Thử gõ: “phim hành động Hàn Quốc 2025”.",
-    };
-  }
-  const faq = FAQ.find(([pattern]) => pattern.test(text));
-  if (faq) return { text: faq[1] };
-
-  const all = await loadAllMovies();
-
-  // Có thể loại / quốc gia / năm / loại phim / kiểu sắp xếp trong câu -> lọc danh sách
-  if (hasFilter(query)) {
-    const found = all.filter(
-      movie =>
-        (!query.type || movie.type === query.type) &&
-        (!query.genre || matchGenre(movie, query.genre)) &&
-        (!query.country || matchCountry(movie, query.country)) &&
-        (!query.year || matchYear(movie, query.year)),
-    );
-    const label = describe(query);
-    if (!found.length) {
-      return { text: `Tiếc quá, hiện chưa có ${label} nào trong danh sách. Bạn thử thể loại hoặc quốc gia khác nhé.` };
-    }
-    const params = Object.fromEntries(Object.entries(query).filter(([key, value]) => value && key !== "sort" && key !== "type"));
-    const link = { href: filterUrl({ ...params, ...(query.type ? { type: query.type } : {}) }), label: "Xem tất cả kết quả" };
-    const sorted = sortMovies(found, query.sort);
-    const intro = query.sort === "newest" ? "mới nhất" : query.sort === "rating" ? "nổi bật" : "";
-    const summary = [`${found.length} ${label}`, intro].filter(Boolean).join(" ");
-    return { text: `Mình tìm được ${summary}. Bạn xem thử nhé:`, movies: sorted, link };
-  }
-
-  if (random) {
-    const pick = all[Math.floor(Math.random() * all.length)];
-    return pick
-      ? { text: `Hôm nay thử xem “${pick.title}” nhé! Không ưng thì bảo mình gợi ý lại.`, movies: [pick] }
-      : { text: "Hiện chưa có phim nào để gợi ý." };
-  }
-
-  // Còn lại: coi cả câu là tên phim
-  const byTitle = await searchAll(rawText.trim());
-  if (byTitle.length) return { text: `Mình tìm thấy ${byTitle.length} phim khớp “${rawText.trim()}”:`, movies: byTitle };
-
-  return { text: "Mình chưa hiểu ý bạn lắm 😅 Bạn thử nhắn tên phim, thể loại (vd: “phim kinh dị”), quốc gia (vd: “phim Nhật Bản”) hoặc chọn gợi ý bên dưới." };
-}
-
-// ---------- [4] Giao diện ----------
+// ---------- [2] Giao diện ----------
 const ICON_CHAT = '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />';
 const ICON_CLOSE = '<path d="M6 6l12 12M18 6L6 18" />';
 const ICON_SEND = '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />';
@@ -220,7 +118,7 @@ function enableDragScroll(row) {
   );
 }
 
-// ---------- [5] Khởi chạy ----------
+// ---------- [3] Khởi chạy ----------
 function initChatbot() {
   const link = el("link");
   link.rel = "stylesheet";
@@ -267,7 +165,7 @@ function initChatbot() {
     try {
       answer = await reply(message);
     } catch {
-      answer = { text: "Mình chưa tải được danh sách phim. Bạn hãy mở web bằng Live Server rồi thử lại nhé." };
+      answer = { text: "Mình chưa lấy được dữ liệu phim từ TMDB. Bạn kiểm tra mạng / API key (một số nhà mạng chặn api.themoviedb.org, thử đổi DNS hoặc dùng VPN) rồi hỏi lại nhé." };
     }
     typing.remove();
     addMessage("bot", answer.text, answer);
