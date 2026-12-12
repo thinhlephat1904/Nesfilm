@@ -1,0 +1,507 @@
+[
+  {
+    "id": 101,
+    "title": "Hành Trình Sao Băng",
+    "release_date": "2025-03-14",
+    "genres": [
+      "Khoa học viễn tưởng"
+    ],
+    "overview": "Một nhóm bạn trẻ viết chương trình để khám phá tín hiệu kỳ lạ từ vũ trụ.",
+    "cast": [
+      {
+        "name": "Linh",
+        "character": "Lan – lập trình viên"
+      },
+      {
+        "name": "Bảo",
+        "character": "Bảo – kỹ sư vũ trụ"
+      },
+      {
+        "name": "Mai",
+        "character": "Mai – nhà thiên văn"
+      },
+      {
+        "name": "Trần Hoàng Nam",
+        "character": "Giáo sư Hà"
+      },
+      {
+        "name": "Ngô Thùy Anh",
+        "character": "Trưởng trạm quan sát"
+      }
+    ],
+    "poster": "./assets/posters/movie-101.svg",
+    "backdrop": "./assets/posters/backdrop-101.svg",
+    "trailer_demo": true,
+    "type": "movie",
+    "runtime": 118,
+    "country": "Việt Nam",
+    "director": "Trần Minh Khoa"
+  },
+  {
+    "id": 102,
+    "title": "Mật Mã Thành Phố",
+    "release_date": "2025-05-02",
+    "genres": [
+      "Bí ẩn"
+    ],
+    "overview": "Một câu đố bí ẩn xuất hiện trong thành phố. Những manh mối nằm ở các đoạn mã.",
+    "cast": [
+      {
+        "name": "Nam",
+        "character": "Nam – thám tử mạng"
+      },
+      {
+        "name": "An",
+        "character": "An – chuyên gia mật mã"
+      },
+      {
+        "name": "Phạm Đức Huy",
+        "character": "Thanh tra Võ"
+      },
+      {
+        "name": "Lê Khánh Vân",
+        "character": "Chủ quán cà phê"
+      },
+      {
+        "name": "Đỗ Gia Bảo",
+        "character": "Hacker bí ẩn"
+      }
+    ],
+    "poster": "./assets/posters/movie-102.svg",
+    "backdrop": "./assets/posters/backdrop-102.svg",
+    "trailer_demo": true,
+    "type": "movie",
+    "runtime": 104,
+    "country": "Việt Nam",
+    "director": "Lê Thu Hà"
+  },
+  {
+    "id": 103,
+    "title": "Đội Phiêu Lưu Pixel",
+    "release_date": "2025-06-19",
+    "genres": [
+      "Phiêu lưu"
+    ],
+    "overview": "Ba người bạn bước vào thế giới pixel và phải giải các thử thách logic.",
+    "cast": [
+      {
+        "name": "Pixel",
+        "character": "Pixel – đội trưởng"
+      },
+      {
+        "name": "Hiếu",
+        "character": "Hiếu – hoa tiêu"
+      },
+      {
+        "name": "Nguyễn Minh Châu",
+        "character": "Chi – người giải đố"
+      },
+      {
+        "name": "Vũ Tuấn Kiệt",
+        "character": "Ông chủ tiệm game"
+      },
+      {
+        "name": "Hoàng Thảo Nhi",
+        "character": "Nhân vật 8-bit"
+      }
+    ],
+    "poster": "./assets/posters/movie-103.svg",
+    "backdrop": "./assets/posters/backdrop-103.svg",
+    "trailer_demo": true,
+    "type": "movie",
+    "runtime": 96,
+    "country": "Nhật Bản",
+    "director": "Phạm Quốc Việt"
+  },
+  {
+    "id": 104,
+    "title": "Trạm Thời Gian",
+    "release_date": "2025-01-20",
+    "genres": [
+      "Khoa học viễn tưởng"
+    ],
+    "overview": "Một chiếc đồng hồ điện tử dẫn nhóm học sinh tới những thời điểm thú vị.",
+    "cast": [
+      {
+        "name": "Khoa",
+        "character": "Khoa – nhà vật lý"
+      },
+      {
+        "name": "Vy",
+        "character": "Vy – phi công"
+      },
+      {
+        "name": "Bùi Quang Dũng",
+        "character": "Thầy hiệu trưởng"
+      },
+      {
+        "name": "Đinh Ngọc Hân",
+        "character": "Cô quản thư"
+      },
+      {
+        "name": "Lương Thế Vinh",
+        "character": "Người giữ đồng hồ"
+      }
+    ],
+    "poster": "./assets/posters/movie-104.svg",
+    "backdrop": "./assets/posters/backdrop-104.svg",
+    "trailer_demo": true,
+    "type": "movie",
+    "runtime": 122,
+    "country": "Hàn Quốc",
+    "director": "Đặng Anh Thư"
+  },
+  {
+    "id": 105,
+    "title": "Giải Mã Đại Dương",
+    "release_date": "2025-08-11",
+    "genres": [
+      "Khám phá"
+    ],
+    "overview": "Những dữ liệu từ đáy biển dẫn các nhà thám hiểm đến một bí mật xanh.",
+    "cast": [
+      {
+        "name": "Hải",
+        "character": "Hải – thợ lặn"
+      },
+      {
+        "name": "Trang",
+        "character": "Trang – nhà hải dương học"
+      },
+      {
+        "name": "Phan Văn Tiến",
+        "character": "Thuyền trưởng Sáu"
+      },
+      {
+        "name": "Mạc Thu Hà",
+        "character": "Kỹ sư sonar"
+      },
+      {
+        "name": "Cao Minh Đạt",
+        "character": "Phóng viên khoa học"
+      }
+    ],
+    "poster": "./assets/posters/movie-105.svg",
+    "backdrop": "./assets/posters/backdrop-105.svg",
+    "trailer_demo": true,
+    "type": "movie",
+    "runtime": 110,
+    "country": "Mỹ",
+    "director": "Võ Hoàng Long"
+  },
+  {
+    "id": 106,
+    "title": "Bí Mật Thư Viện",
+    "release_date": "2025-02-08",
+    "genres": [
+      "Bí ẩn"
+    ],
+    "overview": "Một quyển sách cũ giấu những câu đố mà chỉ tư duy lập trình mới giải được.",
+    "cast": [
+      {
+        "name": "Quân",
+        "character": "Quân – thủ thư trẻ"
+      },
+      {
+        "name": "Lam",
+        "character": "Lam – nhà sử học"
+      },
+      {
+        "name": "Tạ Hồng Phúc",
+        "character": "Ông quản lý thư viện"
+      },
+      {
+        "name": "Dương Bích Ngọc",
+        "character": "Cô sinh viên bí ẩn"
+      },
+      {
+        "name": "Kiều Anh Tú",
+        "character": "Người sưu tầm sách cổ"
+      }
+    ],
+    "poster": "./assets/posters/movie-106.svg",
+    "backdrop": "./assets/posters/backdrop-106.svg",
+    "trailer_demo": true,
+    "type": "movie",
+    "runtime": 99,
+    "country": "Anh",
+    "director": "Ngô Thanh Mai"
+  },
+  {
+    "id": 107,
+    "title": "Robot Tí Hon",
+    "release_date": "2025-10-01",
+    "genres": [
+      "Gia đình"
+    ],
+    "overview": "Chú robot giúp các bạn học sinh giải quyết những việc nhỏ mỗi ngày.",
+    "cast": [
+      {
+        "name": "Tí",
+        "character": "Tí – chủ nhân robot"
+      },
+      {
+        "name": "Bin",
+        "character": "Bin – robot tí hon"
+      },
+      {
+        "name": "Hà Thanh Mai",
+        "character": "Mẹ của Tí"
+      },
+      {
+        "name": "Võ Nhật Minh",
+        "character": "Giáo sư chế tạo"
+      },
+      {
+        "name": "Lý Bảo Châu",
+        "character": "Cô bạn hàng xóm"
+      }
+    ],
+    "poster": "./assets/posters/movie-107.svg",
+    "backdrop": "./assets/posters/backdrop-107.svg",
+    "trailer_demo": true,
+    "type": "movie",
+    "runtime": 88,
+    "country": "Việt Nam",
+    "director": "Bùi Gia Hân"
+  },
+  {
+    "id": 108,
+    "title": "Khu Vườn Ánh Sáng",
+    "release_date": "2025-11-06",
+    "genres": [
+      "Phiêu lưu"
+    ],
+    "overview": "Một khu vườn huyền bí chỉ phát sáng khi mọi người biết hợp tác.",
+    "cast": [
+      {
+        "name": "Ánh",
+        "character": "Ánh – người làm vườn"
+      },
+      {
+        "name": "Sơn",
+        "character": "Sơn – kỹ sư ánh sáng"
+      },
+      {
+        "name": "Trịnh Thái Học",
+        "character": "Bác bảo vệ khu vườn"
+      },
+      {
+        "name": "Âu Mỹ Linh",
+        "character": "Nhà thiết kế cảnh quan"
+      },
+      {
+        "name": "Chu Đăng Khoa",
+        "character": "Cậu bé mê đom đóm"
+      }
+    ],
+    "poster": "./assets/posters/movie-108.svg",
+    "backdrop": "./assets/posters/backdrop-108.svg",
+    "trailer_demo": true,
+    "type": "movie",
+    "runtime": 105,
+    "country": "Pháp",
+    "director": "Hoàng Mỹ Linh"
+  },
+  {
+    "id": 201,
+    "type": "series",
+    "title": "Mã Nguồn Mở: Mùa Đầu",
+    "release_date": "2025-09-05",
+    "genres": [
+      "Khoa học viễn tưởng",
+      "Chính kịch"
+    ],
+    "overview": "Một nhóm sinh viên phát hiện đoạn mã đang tự viết lại chính nó và lần theo dấu vết đến phòng thí nghiệm bị bỏ hoang.",
+    "seasons": 2,
+    "episodes": 16,
+    "runtime": 45,
+    "country": "Việt Nam",
+    "director": "Nguyễn Thanh Sơn",
+    "cast": [
+      {
+        "name": "Linh",
+        "character": "Linh – trưởng nhóm"
+      },
+      {
+        "name": "Đạt",
+        "character": "Đạt – lập trình viên backend"
+      },
+      {
+        "name": "Mai",
+        "character": "Mai – nhà thiết kế"
+      },
+      {
+        "name": "Hồ Quốc Bảo",
+        "character": "Anh mentor"
+      },
+      {
+        "name": "Thái Bích Hạnh",
+        "character": "Chị tester"
+      }
+    ],
+    "poster": "./assets/posters/series-201.svg",
+    "backdrop": "./assets/posters/series-201-backdrop.svg",
+    "trailer_demo": true
+  },
+  {
+    "id": 202,
+    "type": "series",
+    "title": "Thám Tử Thư Viện",
+    "release_date": "2025-11-20",
+    "genres": [
+      "Bí ẩn",
+      "Hình sự"
+    ],
+    "overview": "Mỗi tập là một vụ án nhỏ trong thư viện cũ, nơi những cuốn sách giữ lại bí mật của cả thành phố.",
+    "seasons": 1,
+    "episodes": 10,
+    "runtime": 40,
+    "country": "Anh",
+    "director": "Lý Gia Bảo",
+    "cast": [
+      {
+        "name": "Quân",
+        "character": "Quân – thám tử thư viện"
+      },
+      {
+        "name": "Hạ",
+        "character": "Hạ – trợ lý"
+      },
+      {
+        "name": "Tống Văn Lộc",
+        "character": "Thanh tra Lộc"
+      },
+      {
+        "name": "Lâm Ngọc Diệp",
+        "character": "Cô quản thư"
+      },
+      {
+        "name": "Mạnh Cường",
+        "character": "Kẻ trộm sách"
+      }
+    ],
+    "poster": "./assets/posters/series-202.svg",
+    "backdrop": "./assets/posters/series-202-backdrop.svg",
+    "trailer_demo": true
+  },
+  {
+    "id": 203,
+    "type": "series",
+    "title": "Hành Tinh Xanh",
+    "release_date": "2026-01-10",
+    "genres": [
+      "Tài liệu",
+      "Khám phá"
+    ],
+    "overview": "Loạt phim tài liệu khám phá những hệ sinh thái kỳ lạ từ rừng sâu đến đáy đại dương.",
+    "seasons": 3,
+    "episodes": 24,
+    "runtime": 50,
+    "country": "Mỹ",
+    "director": "Đinh Quang Huy",
+    "cast": [
+      {
+        "name": "Hải",
+        "character": "Hải – nhà sinh thái học"
+      },
+      {
+        "name": "Trần Thu Thủy",
+        "character": "Thủy – nhà báo môi trường"
+      },
+      {
+        "name": "Nguyễn Anh Khôi",
+        "character": "Khôi – phi công drone"
+      },
+      {
+        "name": "Lâm Bảo Trân",
+        "character": "Bà cụ giữ rừng"
+      }
+    ],
+    "poster": "./assets/posters/series-203.svg",
+    "backdrop": "./assets/posters/series-203-backdrop.svg",
+    "trailer_demo": true
+  },
+  {
+    "id": 204,
+    "type": "series",
+    "title": "Lớp Học Rô-bốt",
+    "release_date": "2026-02-14",
+    "genres": [
+      "Gia đình",
+      "Hoạt hình"
+    ],
+    "overview": "Một lớp học đặc biệt nơi học sinh và robot cùng nhau giải những bài toán của cuộc sống.",
+    "seasons": 2,
+    "episodes": 20,
+    "runtime": 22,
+    "country": "Nhật Bản",
+    "director": "Phan Ngọc Ánh",
+    "cast": [
+      {
+        "name": "Tí",
+        "character": "Tí – học sinh lớp robot"
+      },
+      {
+        "name": "Bin",
+        "character": "Bin – robot trợ giảng"
+      },
+      {
+        "name": "Đoàn Thanh Hương",
+        "character": "Cô giáo chủ nhiệm"
+      },
+      {
+        "name": "Phùng Gia Hưng",
+        "character": "Thầy dạy lập trình"
+      },
+      {
+        "name": "Văn Khánh Linh",
+        "character": "Lớp trưởng"
+      }
+    ],
+    "poster": "./assets/posters/series-204.svg",
+    "backdrop": "./assets/posters/series-204-backdrop.svg",
+    "trailer_demo": true
+  },
+  {
+    "id": 205,
+    "type": "series",
+    "title": "Biên Giới Thời Gian",
+    "release_date": "2026-03-28",
+    "genres": [
+      "Phiêu lưu",
+      "Khoa học viễn tưởng"
+    ],
+    "overview": "Hai người bạn tìm thấy cánh cổng thời gian sau vườn nhà và phải giữ bí mật trước khi quá muộn.",
+    "seasons": 1,
+    "episodes": 12,
+    "runtime": 48,
+    "country": "Hàn Quốc",
+    "director": "Cao Minh Triết",
+    "cast": [
+      {
+        "name": "Khoa",
+        "character": "Khoa – nhà du hành"
+      },
+      {
+        "name": "Vy",
+        "character": "Vy – kỹ sư thời gian"
+      },
+      {
+        "name": "Sơn",
+        "character": "Sơn – người canh gác"
+      },
+      {
+        "name": "Mai Phương Thảo",
+        "character": "Chỉ huy trạm"
+      },
+      {
+        "name": "Quách Tuấn Anh",
+        "character": "Nhà khoa học bí ẩn"
+      }
+    ],
+    "poster": "./assets/posters/series-205.svg",
+    "backdrop": "./assets/posters/series-205-backdrop.svg",
+    "trailer_demo": true
+  }
+]
