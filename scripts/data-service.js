@@ -1,21 +1,21 @@
 // =====================================================================
 // DATA-SERVICE — nguồn dữ liệu phim duy nhất cho toàn bộ trang
-//   [1] Phim cục bộ: data/movies.json + phim thêm/sửa trong localStorage
+//   [1] Phim cục bộ: phim Admin thêm / phim đã sửa, lưu trong localStorage
 //   [2] Lấy phim (API TMDB nếu đã cấu hình, ngược lại dùng dữ liệu cục bộ)
 //   [3] Tìm kiếm theo tên (bỏ dấu)
 //   [4] Danh sách Phim lẻ / Phim bộ (lọc, sắp xếp, phân trang)
 //   [5] Đường dẫn trang
 //   [6] Hiển thị thẻ phim & thông báo
-// Các bộ phim trong movies.json là DỮ LIỆU GIẢ lập cho mục đích học tập.
+// Nguồn phim chính là API TMDB; web không còn bộ phim mặc định nào đi kèm.
 // =====================================================================
 import { readJSON, writeJSON, DEFAULT_IMAGE, isAdmin } from "./utils.js";
 import { isApiEnabled } from "./api-config.js";
 import { fetchHomeSections, fetchMovieDetail, fetchBrowse, searchTmdb, isTmdbId } from "./tmdb-service.js";
 import { getSummary } from "./reviews.js";
+import { matchGenre, matchCountry, matchYear } from "./filters.js";
 
 // ---------- [1] Phim cục bộ ----------
-// movies.json là file tĩnh, trình duyệt không ghi đè được. Vì vậy phim THÊM MỚI và
-// phim ĐÃ SỬA được lưu ở localStorage, rồi gộp lại với movies.json mỗi lần tải.
+// Phim THÊM MỚI và phim API ĐÃ SỬA được lưu ở localStorage (trình duyệt không ghi được vào file tĩnh).
 const CUSTOM_MOVIES_KEY = "customMovies";
 
 function readCustomMovies() {
@@ -24,20 +24,7 @@ function readCustomMovies() {
 }
 
 export async function loadLocalMovies() {
-  const response = await fetch("./data/movies.json");
-  if (!response.ok) throw new Error(`Tải phim thất bại: HTTP ${response.status}`);
-  const baseMovies = await response.json();
-  const customMovies = readCustomMovies();
-
-  // Phim gốc: nếu đã được sửa thì dùng bản sửa
-  const merged = baseMovies.map(
-    movie => customMovies.find(c => String(c.id) === String(movie.id)) ?? movie,
-  );
-  // Phim thêm mới (hoặc phim API đã sửa): id chưa có trong movies.json thì nối vào cuối
-  customMovies.forEach(c => {
-    if (!merged.some(movie => String(movie.id) === String(c.id))) merged.push(c);
-  });
-  return merged.map(movie => ({ type: "movie", ...movie })); // phim cũ chưa có "type" -> phim lẻ
+  return readCustomMovies().map(movie => ({ type: "movie", ...movie })); // phim chưa có "type" -> phim lẻ
 }
 
 // Thêm mới nếu id chưa có, ngược lại thì ghi đè (sửa). Có thể ném lỗi nếu localStorage đầy.
@@ -131,7 +118,8 @@ export async function loadAllMovies() {
   try {
     const [trending] = await fetchHomeSections();
     return mergeUnique(local, applyOverrides(trending.movies, local));
-  } catch {
+  } catch (error) {
+    if (!local.length) throw error; // không có gì để hiện thì báo lỗi thay vì trả danh sách rỗng
     return local;
   }
 }
@@ -187,18 +175,36 @@ function sortLocal(list, sort) {
   return copy;
 }
 
-// Trang 1: phim cục bộ (đã lọc theo loại) + trang 1 của API. Các trang sau chỉ lấy thêm từ API.
-export async function loadBrowse(type, sort = "popular", page = 1) {
-  const local = (await loadLocalMovies()).filter(movie => movie.type === type);
+// Phim cục bộ (Admin thêm) có khớp bộ lọc không. Phim TMDB đã được TMDB lọc sẵn nên không qua hàm này.
+const matchesFilters = (movie, { genre, country, year }) =>
+  (!genre || matchGenre(movie, genre)) && (!country || matchCountry(movie, country)) && (!year || matchYear(movie, year));
+
+// Trang 1: phim cục bộ (đã lọc theo loại + bộ lọc) + trang 1 của API. Các trang sau chỉ lấy thêm từ API.
+// filters: { genre, country, year } lấy từ danh sách ở filters.js; TMDB lọc ngay trên máy chủ của nó.
+export async function loadBrowse(type, sort = "popular", page = 1, filters = {}) {
+  const local = (await loadLocalMovies()).filter(movie => movie.type === type && matchesFilters(movie, filters));
   const ownMovies = page === 1 ? sortLocal(local, sort) : [];
   if (!isApiEnabled()) return { movies: ownMovies, hasMore: false };
   try {
-    const remote = await fetchBrowse(type, sort, page);
+    const remote = await fetchBrowse(type, sort, page, filters);
     return { movies: mergeUnique(ownMovies, applyOverrides(remote.movies, local)), hasMore: remote.hasMore };
   } catch (error) {
+    if (!ownMovies.length) throw error; // không có phim nào để hiện thì báo lỗi, đừng giả vờ là "chưa có phim"
     console.warn("Không dùng được API cho danh sách:", error);
     return { movies: ownMovies, hasMore: false };
   }
+}
+
+// type "all": lấy cả phim lẻ và phim bộ rồi xen kẽ nhau (dùng cho trang lọc và chatbot)
+export async function loadBrowseMixed(type, sort = "popular", page = 1, filters = {}) {
+  if (type !== "all") return loadBrowse(type, sort, page, filters);
+  const [a, b] = await Promise.all([loadBrowse("movie", sort, page, filters), loadBrowse("series", sort, page, filters)]);
+  const movies = [];
+  for (let i = 0; i < Math.max(a.movies.length, b.movies.length); i++) {
+    if (a.movies[i]) movies.push(a.movies[i]);
+    if (b.movies[i]) movies.push(b.movies[i]);
+  }
+  return { movies, hasMore: a.hasMore || b.hasMore };
 }
 
 // ---------- [5] Đường dẫn trang ----------

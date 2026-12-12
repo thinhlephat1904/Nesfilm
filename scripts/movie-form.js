@@ -1,7 +1,7 @@
 // =====================================================================
 // MOVIE-FORM — thêm / sửa phim
 //   - movie-form.html            -> chế độ THÊM
-//   - movie-form.html?id=101     -> chế độ SỬA phim có id 101 (cả phim lấy từ API, id "tmdb-...")
+//   - movie-form.html?id=tmdb-123 -> chế độ SỬA phim có id tmdb-123 (cả phim lấy từ API, id "tmdb-...")
 // CHỈ ADMIN được vào trang này (user thường / chưa đăng nhập bị chuyển đi).
 //   [1] Khai báo phần tử   [2] Xem trước chữ   [3] Ảnh (1 ảnh dùng cho cả hai nếu thiếu)
 //   [3b] Nhập nhanh từ TMDB   [4] Điền sẵn khi sửa   [5] Kiểm tra & lưu  [6] Khởi chạy
